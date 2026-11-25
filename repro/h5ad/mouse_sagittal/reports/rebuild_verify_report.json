@@ -1,0 +1,54 @@
+{
+ "anterior": {
+  "shape_equal": true,
+  "obs_names_equal": true,
+  "var_names_equal": true,
+  "var_gene_ids_equal": true,
+  "obs_frame_equal": true,
+  "spatial_maxdiff": 0.0,
+  "x_maxdiff": 0.0,
+  "x_nnz_arch": 15850802,
+  "x_nnz_rebuilt": 15850802,
+  "x_sum_arch": 69271128,
+  "x_sum_rebuilt": 69271128,
+  "x_dtype_arch": "float32",
+  "x_dtype_rebuilt": "float32",
+  "uns_sample_keys_equal": true,
+  "scalefactors_equal": true,
+  "metadata_equal": true,
+  "images_present_arch": [
+   "hires",
+   "lowres"
+  ],
+  "images_present_rebuilt": [
+   "hires",
+   "lowres"
+  ]
+ },
+ "posterior": {
+  "shape_equal": true,
+  "obs_names_equal": true,
+  "var_names_equal": true,
+  "var_gene_ids_equal": true,
+  "obs_frame_equal": true,
+  "spatial_maxdiff": 0.0,
+  "x_maxdiff": 0.0,
+  "x_nnz_arch": 15846202,
+  "x_nnz_rebuilt": 15846202,
+  "x_sum_arch": 60547200,
+  "x_sum_rebuilt": 60547200,
+  "x_dtype_arch": "float32",
+  "x_dtype_rebuilt": "float32",
+  "uns_sample_keys_equal": true,
+  "scalefactors_equal": true,
+  "metadata_equal": true,
+  "images_present_arch": [
+   "hires",
+   "lowres"
+  ],
+  "images_present_rebuilt": [
+   "hires",
+   "lowres"
+  ]
+ }
+}

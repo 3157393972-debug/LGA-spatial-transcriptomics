@@ -1,0 +1,72 @@
+{
+  "converter": "dlpfc_mtx_to_h5ad.py",
+  "note": "Rebuilt-and-verified converter; original builder was not archived.",
+  "official_url_template": "https://spatial-dlpfc.s3.us-east-2.amazonaws.com/h5/{sid}_filtered_feature_bc_matrix.h5",
+  "features_shared_across_samples": true,
+  "files": [
+    {
+      "id": "151507",
+      "n_spots": 4226,
+      "n_genes": 33538,
+      "nnz": 5959380,
+      "total_counts": 10955668,
+      "out_path": "/root/autodl-tmp/dlpfc_h5ad_rebuild_20261120/rebuilt/dlpfc_151507.h5ad"
+    },
+    {
+      "id": "151508",
+      "n_spots": 4384,
+      "n_genes": 33538,
+      "nnz": 5222930,
+      "total_counts": 9325211,
+      "out_path": "/root/autodl-tmp/dlpfc_h5ad_rebuild_20261120/rebuilt/dlpfc_151508.h5ad"
+    },
+    {
+      "id": "151509",
+      "n_spots": 4789,
+      "n_genes": 33538,
+      "nnz": 6867490,
+      "total_counts": 12243054,
+      "out_path": "/root/autodl-tmp/dlpfc_h5ad_rebuild_20261120/rebuilt/dlpfc_151509.h5ad"
+    },
+    {
+      "id": "151510",
+      "n_spots": 4634,
+      "n_genes": 33538,
+      "nnz": 6341887,
+      "total_counts": 11356262,
+      "out_path": "/root/autodl-tmp/dlpfc_h5ad_rebuild_20261120/rebuilt/dlpfc_151510.h5ad"
+    },
+    {
+      "id": "151669",
+      "n_spots": 3661,
+      "n_genes": 33538,
+      "nnz": 6591121,
+      "total_counts": 13823583,
+      "out_path": "/root/autodl-tmp/dlpfc_h5ad_rebuild_20261120/rebuilt/dlpfc_151669.h5ad"
+    },
+    {
+      "id": "151670",
+      "n_spots": 3498,
+      "n_genes": 33538,
+      "nnz": 5859140,
+      "total_counts": 12007005,
+      "out_path": "/root/autodl-tmp/dlpfc_h5ad_rebuild_20261120/rebuilt/dlpfc_151670.h5ad"
+    },
+    {
+      "id": "151671",
+      "n_spots": 4110,
+      "n_genes": 33538,
+      "nnz": 7638281,
+      "total_counts": 16042438,
+      "out_path": "/root/autodl-tmp/dlpfc_h5ad_rebuild_20261120/rebuilt/dlpfc_151671.h5ad"
+    },
+    {
+      "id": "151672",
+      "n_spots": 4015,
+      "n_genes": 33538,
+      "nnz": 7059657,
+      "total_counts": 14590115,
+      "out_path": "/root/autodl-tmp/dlpfc_h5ad_rebuild_20261120/rebuilt/dlpfc_151672.h5ad"
+    }
+  ]
+}

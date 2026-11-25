@@ -1,0 +1,14 @@
+{
+  "source": "Archived Donor 1 NPZ from repro_export_20261120; verified against original bundle SHA256SUMS",
+  "files": {
+    "donor1_151507_to_151508_seed123.npz": "5e932386915bc64eccfbcd6b6e165532fe0adf1d55e0d1d0b386b50dfa015a64",
+    "donor1_151507_to_151508_seed42.npz": "bb65ecceea32bc6219423a82c9eeb6180bb768f5c9af5f6170a840e5226df951",
+    "donor1_151507_to_151508_seed456.npz": "7d4d649aefac7995d4517e15f9338b31d990e5b68cb56b3b4d84d208930c47d4",
+    "donor1_151508_to_151509_seed123.npz": "947f6d1a6e8e793d8400ee4685cbd5cfa6172708c72ea2bda8e370360954cbe2",
+    "donor1_151508_to_151509_seed42.npz": "79e1f3251b06b499076a083af5fe61edec8adb3b8c223c8892d83d86a34f60f0",
+    "donor1_151508_to_151509_seed456.npz": "d3ca6fe942adfc0d3565ca956a11a17768854fdb2fb7270e493fa1a7768b4ae2",
+    "donor1_151509_to_151510_seed123.npz": "c3a30fe5709b5a415ae25bbc222465d943ee805068a01094488f2e8a60aa0111",
+    "donor1_151509_to_151510_seed42.npz": "de520947dcbda426622144f2129b3eaf27e3afe7111b025ac2e979783d99ea38",
+    "donor1_151509_to_151510_seed456.npz": "f0af845c0c18e34d53d9e8b6507b4f9c0f72dbbfb3c5a9eaed5533709cb62210"
+  }
+}

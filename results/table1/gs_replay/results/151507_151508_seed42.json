@@ -1,0 +1,25 @@
+{
+  "donor": "D1",
+  "pair": "151507->151508",
+  "seed": 42,
+  "rotations": [
+    {
+      "rotation": 0,
+      "baseline_LT": 0.17652432062114637,
+      "harmony_LT": 0.1662480018269011,
+      "n_target": 4379
+    },
+    {
+      "rotation": 1,
+      "baseline_LT": 0.25850650833523636,
+      "harmony_LT": 0.2859100251198904,
+      "n_target": 4379
+    },
+    {
+      "rotation": 2,
+      "baseline_LT": 0.1767526832610185,
+      "harmony_LT": 0.20004567252797442,
+      "n_target": 4379
+    }
+  ]
+}

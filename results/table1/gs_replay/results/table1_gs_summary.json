@@ -1,0 +1,20 @@
+{
+  "D1": {
+    "baseline_GS": 0.13742356194970948,
+    "harmony_GS": 0.19458976359163238,
+    "n_baseline_pair_seed": 3,
+    "n_harmony_pair_seed": 9
+  },
+  "D2": {
+    "baseline_GS": 0.48374645101604624,
+    "harmony_GS": 0.49918652502631833,
+    "n_baseline_pair_seed": 3,
+    "n_harmony_pair_seed": 3
+  },
+  "D3": {
+    "baseline_GS": 0.12645575424117375,
+    "harmony_GS": 0.12339905242243619,
+    "n_baseline_pair_seed": 3,
+    "n_harmony_pair_seed": 3
+  }
+}

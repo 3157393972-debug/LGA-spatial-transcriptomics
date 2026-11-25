@@ -195,7 +195,13 @@ def canonical_rotation(Cs,Ct):
     W=Bt.T@A.T
     return U[:,:r]@Vt[:r,:]+U0@W@V0t,r
 
-def harmonize(Hs,Ht,gs,gt,whitening='conditional',tau=0.1,min_group_spots=20,completion='svd_default'):
+def harmonize(Hs,Ht,gs,gt,whitening='never',tau=0.1,min_group_spots=20,completion='min_change'):
+    """Independent-section default: centered Procrustes with minimum-change completion.
+
+    Pass whitening='conditional', completion='svd_default' to reproduce the
+    original exploratory independent-section fit. The canonical archived
+    Table S8/S9 reanalysis uses completion='min_change_sensitivity_only'.
+    """
     d=covariance_distance(Hs,Ht)
     active=whitening=='always' or (whitening=='conditional' and d>tau)
     S=zca(Hs) if active else Hs.astype(float)-Hs.mean(0)
@@ -207,7 +213,7 @@ def harmonize(Hs,Ht,gs,gt,whitening='conditional',tau=0.1,min_group_spots=20,com
         U,s,Vt=np.linalg.svd(Cs.T@Ct,full_matrices=True)
         rotation=U@Vt
         rank=int(np.sum(s>1e-6*s[0])) if s[0]>0 else 0
-    elif completion=='min_change_sensitivity_only':
+    elif completion in ('min_change','min_change_sensitivity_only'):
         rotation,rank=canonical_rotation(Cs,Ct)
     else:raise ValueError(completion)
     return S@rotation,T,{'covariance_distance':d,'whitened':bool(active),'common_groups':common,'rank':rank,'free_dim':S.shape[1]-rank,'completion':completion}
@@ -241,7 +247,13 @@ def within_slice_probe(H,labels,seed=42):
     return {'probe_accuracy':float(clf.score(X[idx_test],y[idx_test])),
             'n_labelled':int(len(y)),'class_counts':counts}
 
-def posthoc_evaluation(hs,ht,ds,dt,K=7,tau=0.1,min_group_spots=20):
+def posthoc_evaluation(hs,ht,ds,dt,K=7,tau=0.1,min_group_spots=20,completion='svd_default'):
+    """Historical multi-variant evaluator; default SVD retained for exact replay.
+
+    The public harmonize() default is the independent-section recommendation.
+    This evaluator explicitly preserves the original SVD replay protocol;
+    recompute_canonical.py injects minimum-change completion for S8/S9.
+    """
     axis=axis_from_source(ds['coords'])
     gs,gt,edges=auto_groups(ds['coords'],dt['coords'],axis,K,'pooled_quantile')
     scores={'baseline':full_target_lt(hs,ht,ds['labels'],dt['labels'])}
@@ -262,7 +274,7 @@ def posthoc_evaluation(hs,ht,ds,dt,K=7,tau=0.1,min_group_spots=20):
                 common_pos=sorted(set(xa[xa>=0])&set(xb[xb>=0]))
                 xa[xa<0]=-100;xb[xb<0]=-200
                 a,b=xa,xb
-            S,T,diagnostics=harmonize(hs,ht,a,b,w,tau,min_group_spots)
+            S,T,diagnostics=harmonize(hs,ht,a,b,w,tau,min_group_spots,completion=completion)
             scores[name]={'metrics':full_target_lt(S,T,ys,yt),'diagnostics':diagnostics}
         except Exception as exc:scores[name]={'error':str(exc)}
     scores['spatial_prior']={'K':K,'axis':axis.tolist(),'pooled_depth_quantile_edges':edges.tolist(),
@@ -318,7 +330,9 @@ def cli(args):
             result={'protocol':'strictly_independent_no_MNN_no_cross_slice_objective_v1',
                 'model':model,'source':args.source,'target':args.target,'seed':seed,'section_initialization_seeds':{sid:local_seed(seed,sid) for sid in (args.source,args.target)},'epochs':0 if model=='pca' else args.epochs,
                 'preprocessing':'independent_HVG_and_independent_PCA_by_section',
-                'cross_section_training':False,'ground_truth_use':'metrics_and_Oracle_only',
+                'cross_section_training':False,
+                'ground_truth_use':'label_categories_for_metrics_and_Oracle; archived_D3_input_cohort_selected_by_annotation_availability',
+                'recommended_independent_case':'Auto_procrustes_only',
                 'versions':versions,'within_section_probe':{sid:within_slice_probe(embeddings[sid],descriptions[sid]['labels'],seed) for sid in (args.source,args.target)},'scores':score}
             dest=out/f'pair_{args.source}_{args.target}_seed{seed}_{model}.json'
             dest.write_text(json.dumps(result,indent=2,ensure_ascii=False))

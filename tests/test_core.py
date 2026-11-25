@@ -10,6 +10,17 @@ independent=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(independent)
 
 class TestCore(unittest.TestCase):
+    def test_independent_public_default_is_procrustes_only(self):
+        rng=np.random.default_rng(7)
+        source=rng.normal(size=(140,12))
+        target=rng.normal(size=(140,12))*2
+        groups=np.repeat(np.arange(7),20)
+        aligned,processed,info=independent.harmonize(source,target,groups,groups)
+        self.assertFalse(info['whitened'])
+        self.assertEqual(info['completion'],'min_change')
+        np.testing.assert_allclose(processed,target-target.mean(0),atol=1e-10)
+        self.assertEqual(aligned.shape,source.shape)
+
     def test_completion_is_orthogonal_and_procrustes_optimal(self):
         rng=np.random.default_rng(42)
         cs=rng.normal(size=(7,32))

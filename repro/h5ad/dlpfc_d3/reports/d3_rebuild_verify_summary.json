@@ -1,0 +1,170 @@
+{
+ "note": "D3 rebuilt from public 10x h5 + LIBD map + public positions + shared feature table, ordered by the archived-order CSV template (archive-derived, not public-derived). Processed slots X_C2L/X_scVI/CN_order are expected-absent; not regenerated.",
+ "all_content_match": true,
+ "files": [
+  {
+   "id": "151673",
+   "shape_equal": true,
+   "obs_names_equal_ordered": true,
+   "var_names_equal": true,
+   "obs_columns_equal": true,
+   "labels_equal": true,
+   "label_categories_equal": true,
+   "nan_label_positions_equal": true,
+   "spatial_maxdiff": 0.0,
+   "x_maxdiff": 0.0,
+   "x_nnz_arch": 7973081,
+   "x_nnz_rebuilt": 7973081,
+   "x_sum_arch": 16615402,
+   "x_sum_rebuilt": 16615402,
+   "x_dtype_arch": "float32",
+   "x_dtype_rebuilt": "float32",
+   "spot_totals_equal": true,
+   "gene_totals_equal": true,
+   "processed_slots": {
+    "obsm": {
+     "X_C2L": {
+      "in_archived": true,
+      "in_rebuilt": false
+     },
+     "X_scVI": {
+      "in_archived": true,
+      "in_rebuilt": false
+     }
+    },
+    "uns": {
+     "CN_order": {
+      "in_archived": true,
+      "in_rebuilt": false
+     }
+    }
+   },
+   "rebuilt_extra_obsm": [],
+   "rebuilt_extra_uns": [],
+   "content_match": true
+  },
+  {
+   "id": "151674",
+   "shape_equal": true,
+   "obs_names_equal_ordered": true,
+   "var_names_equal": true,
+   "obs_columns_equal": true,
+   "labels_equal": true,
+   "label_categories_equal": true,
+   "nan_label_positions_equal": true,
+   "spatial_maxdiff": 0.0,
+   "x_maxdiff": 0.0,
+   "x_nnz_arch": 9805490,
+   "x_nnz_rebuilt": 9805490,
+   "x_sum_arch": 21501734,
+   "x_sum_rebuilt": 21501734,
+   "x_dtype_arch": "float32",
+   "x_dtype_rebuilt": "float32",
+   "spot_totals_equal": true,
+   "gene_totals_equal": true,
+   "processed_slots": {
+    "obsm": {
+     "X_C2L": {
+      "in_archived": true,
+      "in_rebuilt": false
+     },
+     "X_scVI": {
+      "in_archived": true,
+      "in_rebuilt": false
+     }
+    },
+    "uns": {
+     "CN_order": {
+      "in_archived": true,
+      "in_rebuilt": false
+     }
+    }
+   },
+   "rebuilt_extra_obsm": [],
+   "rebuilt_extra_uns": [],
+   "content_match": true
+  },
+  {
+   "id": "151675",
+   "shape_equal": true,
+   "obs_names_equal_ordered": true,
+   "var_names_equal": true,
+   "obs_columns_equal": true,
+   "labels_equal": true,
+   "label_categories_equal": true,
+   "nan_label_positions_equal": true,
+   "spatial_maxdiff": 0.0,
+   "x_maxdiff": 0.0,
+   "x_nnz_arch": 6445619,
+   "x_nnz_rebuilt": 6445619,
+   "x_sum_arch": 12835159,
+   "x_sum_rebuilt": 12835159,
+   "x_dtype_arch": "float32",
+   "x_dtype_rebuilt": "float32",
+   "spot_totals_equal": true,
+   "gene_totals_equal": true,
+   "processed_slots": {
+    "obsm": {
+     "X_C2L": {
+      "in_archived": true,
+      "in_rebuilt": false
+     },
+     "X_scVI": {
+      "in_archived": true,
+      "in_rebuilt": false
+     }
+    },
+    "uns": {
+     "CN_order": {
+      "in_archived": true,
+      "in_rebuilt": false
+     }
+    }
+   },
+   "rebuilt_extra_obsm": [],
+   "rebuilt_extra_uns": [],
+   "content_match": true
+  },
+  {
+   "id": "151676",
+   "shape_equal": true,
+   "obs_names_equal_ordered": true,
+   "var_names_equal": true,
+   "obs_columns_equal": true,
+   "labels_equal": true,
+   "label_categories_equal": true,
+   "nan_label_positions_equal": true,
+   "spatial_maxdiff": 0.0,
+   "x_maxdiff": 0.0,
+   "x_nnz_arch": 6645713,
+   "x_nnz_rebuilt": 6645713,
+   "x_sum_arch": 13289763,
+   "x_sum_rebuilt": 13289763,
+   "x_dtype_arch": "float32",
+   "x_dtype_rebuilt": "float32",
+   "spot_totals_equal": true,
+   "gene_totals_equal": true,
+   "processed_slots": {
+    "obsm": {
+     "X_C2L": {
+      "in_archived": true,
+      "in_rebuilt": false
+     },
+     "X_scVI": {
+      "in_archived": true,
+      "in_rebuilt": false
+     }
+    },
+    "uns": {
+     "CN_order": {
+      "in_archived": true,
+      "in_rebuilt": false
+     }
+    }
+   },
+   "rebuilt_extra_obsm": [],
+   "rebuilt_extra_uns": [],
+   "content_match": true
+  }
+ ]
+}

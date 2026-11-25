@@ -1,0 +1,13 @@
+{
+  "source": "Public LGA-spatial-transcriptomics/data/paper1_input_manifest.json, main commit 37ede75b30ed429ebfd7be63395739cccc5116b2; required sections only",
+  "files": [
+    {"id": "151507", "sha256": "9c6c6db2abad262a69ec3daefed04d8a123871d7961bcc99dc84bff70d374db8"},
+    {"id": "151508", "sha256": "88b7b878e537766f5c781a54551c139422ba6d88736a54dd23f88a0f46e14d86"},
+    {"id": "151509", "sha256": "ce6affbc29ae6b7bc7ca7f024b1c831c0d3b356a4280a6fb6e1747e0ae9bb903"},
+    {"id": "151510", "sha256": "da2b805e4829278667334237eef1a9b08f3eadd3ea05973126335e1a2efe3028"},
+    {"id": "151669", "sha256": "89fa4fe93a6ef99f6570815a2680a94235c6fb1169ba54f4d0e66e11eb3dd2f3"},
+    {"id": "151670", "sha256": "f3a641445b20f752cde2d73abfa5081b80bf8d5a0cb55aee71e2076dc4588159"},
+    {"id": "151673", "sha256": "4df4c3972210b1261e539ffa887c416852ae7e6d09d61dd1533469a3deda80ab"},
+    {"id": "151674", "sha256": "138009a9c58feb2050f6d4b4a42a6127c91e10ba16e10d2a5f58fb07f6c1e0ce"}
+  ]
+}

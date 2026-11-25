@@ -1,0 +1,44 @@
+{
+ "archived": "/root/autodl-tmp/j/dlpfc_151675.h5ad",
+ "rebuilt": "rebuilt/dlpfc_151675.h5ad",
+ "shape_equal": true,
+ "obs_names_equal_ordered": true,
+ "var_names_equal": true,
+ "obs_columns_equal": true,
+ "labels_equal": true,
+ "label_categories_equal": true,
+ "nan_label_positions_equal": true,
+ "spatial_maxdiff": 0.0,
+ "spatial_dtype_equal": true,
+ "x_nnz_diff": 0,
+ "x_maxdiff": 0.0,
+ "x_nnz_arch": 6445619,
+ "x_nnz_rebuilt": 6445619,
+ "x_sum_arch": 12835159,
+ "x_sum_rebuilt": 12835159,
+ "x_dtype_arch": "float32",
+ "x_dtype_rebuilt": "float32",
+ "spot_totals_equal": true,
+ "gene_totals_equal": true,
+ "processed_slots": {
+  "obsm": {
+   "X_C2L": {
+    "in_archived": true,
+    "in_rebuilt": false
+   },
+   "X_scVI": {
+    "in_archived": true,
+    "in_rebuilt": false
+   }
+  },
+  "uns": {
+   "CN_order": {
+    "in_archived": true,
+    "in_rebuilt": false
+   }
+  }
+ },
+ "rebuilt_extra_obsm": [],
+ "rebuilt_extra_uns": [],
+ "content_match": true
+}

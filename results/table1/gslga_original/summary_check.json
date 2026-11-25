@@ -1,0 +1,101 @@
+{
+  "donor1": {
+    "n_records": 9,
+    "pairs": [
+      "151507->151508",
+      "151508->151509",
+      "151509->151510"
+    ],
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "rotations_per_record": 10,
+    "record_level_means": {
+      "lt_orig": 0.488167,
+      "lt_rot": 0.156411,
+      "lt_lga_oracle": 0.5091,
+      "lt_lga_auto": 0.3494,
+      "lt_lga_auto_gt": 0.443667,
+      "lt_lga_source": 0.209989,
+      "lt_zca_only": 0.210489
+    },
+    "rotation_level_means": {
+      "lt": 0.156423,
+      "lt_lga_oracle": 0.509096,
+      "lt_lga_auto": 0.349393,
+      "lt_lga_auto_gt": 0.443663
+    },
+    "published_auto_gt": 0.444,
+    "published_oracle": 0.509,
+    "auto_gt_match_3dp": true,
+    "oracle_match_3dp": true
+  },
+  "donor2": {
+    "n_records": 9,
+    "pairs": [
+      "151669->151670",
+      "151670->151671",
+      "151671->151672"
+    ],
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "rotations_per_record": 10,
+    "record_level_means": {
+      "lt_orig": 0.618678,
+      "lt_rot": 0.3027,
+      "lt_lga_oracle": 0.619867,
+      "lt_lga_auto": 0.316989,
+      "lt_lga_auto_gt": 0.551033,
+      "lt_lga_source": 0.344467,
+      "lt_zca_only": 0.343744
+    },
+    "rotation_level_means": {
+      "lt": 0.302707,
+      "lt_lga_oracle": 0.619874,
+      "lt_lga_auto": 0.316988,
+      "lt_lga_auto_gt": 0.551036
+    },
+    "published_auto_gt": 0.551,
+    "published_oracle": 0.62,
+    "auto_gt_match_3dp": true,
+    "oracle_match_3dp": true
+  },
+  "donor3": {
+    "n_records": 9,
+    "pairs": [
+      "151673->151674",
+      "151674->151675",
+      "151675->151676"
+    ],
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "rotations_per_record": 10,
+    "record_level_means": {
+      "lt_orig": 0.304233,
+      "lt_rot": 0.139689,
+      "lt_lga_oracle": 0.547544,
+      "lt_lga_auto": 0.330889,
+      "lt_lga_auto_gt": 0.409233,
+      "lt_lga_source": 0.165422,
+      "lt_zca_only": 0.161011
+    },
+    "rotation_level_means": {
+      "lt": 0.139692,
+      "lt_lga_oracle": 0.547553,
+      "lt_lga_auto": 0.330892,
+      "lt_lga_auto_gt": 0.409221
+    },
+    "published_auto_gt": 0.409,
+    "published_oracle": 0.548,
+    "auto_gt_match_3dp": true,
+    "oracle_match_3dp": true
+  }
+}

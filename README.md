@@ -1,6 +1,6 @@
 # LGA: Latent Geometry Adjustment for Spatial Transcriptomics
 
-**Latent Geometry Adjustment (LGA)** harmonizes pre-computed representations across spatial transcriptomics sections. Given section embeddings and corresponding anatomical or ordered spatial groups, LGA conditionally applies covariance whitening and estimates an orthogonal Procrustes transformation.
+**Latent Geometry Adjustment (LGA)** harmonizes pre-computed representations across spatial transcriptomics sections. For independently fitted representations, the recommended starting point is centered embeddings with minimum-change orthogonal Procrustes alignment. The conditional-ZCA branch at tau 0.1 remains available to reproduce the archived exploratory comparison; the original paired-training experiments used full ZCA.
 
 ## Method
 
@@ -30,7 +30,7 @@ Run the example on simulated section embeddings:
 python examples/basic_usage.py
 ```
 
-The example constructs ordered spatial groups, applies LGA and prints alignment diagnostics. The API's SVD-based Procrustes completion and the completion used in specific experiments are described in the [protocol guide](docs/PROTOCOL_BOUNDARIES.md).
+The example constructs ordered spatial groups, applies the recommended Procrustes-only configuration and prints alignment diagnostics. Completion and whitening choices used in the archived experiments are described in the [protocol guide](docs/PROTOCOL_BOUNDARIES.md).
 
 ## Numerical results and analysis
 
@@ -50,6 +50,8 @@ DATA_DIR=/path/to/dlpfc OUT="$PWD/outputs/independent" \
 
 Input identifiers, analysis entry points and the distinct evaluation protocols are described in [Reproducing results](docs/REPRODUCING_RESULTS.md) and [Protocol guide](docs/PROTOCOL_BOUNDARIES.md).
 
+The reviewer-scope revision includes the recovered D1/D2 upstream producer scripts and original GraphSAGE–LGA Table 1 donor summaries, H5AD reconstruction procedures and verification reports, Figure 6 entry points, corrected independent and paired graph-rule controls, and the 15 new Table 1 GraphSAGE/Harmony records. [Release completeness](docs/RELEASE_BLOCKERS.md) distinguishes recovered source from reconstructed conversions and remaining end-to-end checks.
+
 ## Data
 
 The human DLPFC sections are available through [spatialLIBD](https://research.libd.org/spatialLIBD/). The mouse-brain sections are available from [10x Genomics](https://www.10xgenomics.com/datasets). Section identifiers and input guidance are listed in [Data and provenance](docs/DATA_AND_PERMISSIONS.md).
@@ -61,6 +63,8 @@ The human DLPFC sections are available through [spatialLIBD](https://research.li
 | `lga/` | LGA public API |
 | `src/current/` | Independent representation experiments and evaluation |
 | `src/historical/` | Controlled-perturbation experiment implementations |
+| `src/historical/` and `results/*_graph_control/` | Archived experiment entry points and matched graph-rule controls |
+| `repro/` | Reconstructed H5AD converters, archived order maps and verification reports |
 | `scripts/` | Numerical checks and analysis entry points |
 | `examples/` | Simulated usage example |
 | `tests/` | Software and regression tests |

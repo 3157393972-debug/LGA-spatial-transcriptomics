@@ -1,0 +1,153 @@
+{
+  "note": "If order_reconstructable_from_public is false for a slice, public sources cannot reproduce its archived spot sequence; the archived ordered-barcode CSV is the only row-order reference. Per-barcode X/labels/coords still match the public sources as recorded in rebuilt_input_check.",
+  "files": [
+    {
+      "id": "151673",
+      "n_archived": 3611,
+      "ordered_barcode_csv": "d3_ordered_barcodes_151673.csv",
+      "ordered_barcode_csv_sha256": "e0800f4aabb30401623879380b5a57e23aef3fd650b2677f099c7c2c668b91a4",
+      "rebuilt_input_check": {
+        "x_nnz_diff": 0,
+        "x_max_abs_diff": 0.0,
+        "label_mismatch": 0,
+        "coord_maxdiff_col_row": 0.0
+      },
+      "candidate_order_metrics": {
+        "official_h5": {
+          "exact_position_match": 0.0,
+          "spearman_rho": -0.026829269094554218
+        },
+        "label_map_file": {
+          "exact_position_match": 0.0,
+          "spearman_rho": -0.026829269094554218
+        },
+        "positions_file": {
+          "exact_position_match": 0.0,
+          "spearman_rho": -0.014634954285846708
+        },
+        "lexicographic": {
+          "exact_position_match": 0.0,
+          "spearman_rho": -0.026829269094554218
+        },
+        "spatial_row_col": {
+          "exact_position_match": 0.0,
+          "spearman_rho": -0.01382961652506029
+        },
+        "banksy_raw_matrix": {
+          "exact_position_match": 0.0,
+          "spearman_rho": -0.026829269094554218
+        }
+      },
+      "exact_order_match_candidates": [],
+      "order_reconstructable_from_public": false
+    },
+    {
+      "id": "151674",
+      "n_archived": 3635,
+      "ordered_barcode_csv": "d3_ordered_barcodes_151674.csv",
+      "ordered_barcode_csv_sha256": "feeea3d003f3e7fd8d7f014bb8e95f39861fbfd227ae51952e9fd953f5712cba",
+      "rebuilt_input_check": {
+        "x_nnz_diff": 0,
+        "x_max_abs_diff": 0.0,
+        "label_mismatch": 0,
+        "coord_maxdiff_col_row": 0.0
+      },
+      "candidate_order_metrics": {
+        "official_h5": {
+          "exact_position_match": 0.0002751031636863824,
+          "spearman_rho": -0.021939048697486325
+        },
+        "label_map_file": {
+          "exact_position_match": 0.0002751031636863824,
+          "spearman_rho": -0.021939048697486325
+        },
+        "positions_file": {
+          "exact_position_match": 0.0002751031636863824,
+          "spearman_rho": -0.02087547246683919
+        },
+        "lexicographic": {
+          "exact_position_match": 0.0002751031636863824,
+          "spearman_rho": -0.021939048697486325
+        },
+        "spatial_row_col": {
+          "exact_position_match": 0.0005502063273727648,
+          "spearman_rho": -0.020309135744231543
+        }
+      },
+      "exact_order_match_candidates": [],
+      "order_reconstructable_from_public": false
+    },
+    {
+      "id": "151675",
+      "n_archived": 3566,
+      "ordered_barcode_csv": "d3_ordered_barcodes_151675.csv",
+      "ordered_barcode_csv_sha256": "3482907075a08c55cf46f4a4019e289ee78e28b25d49983ab49da9192bc8a57e",
+      "rebuilt_input_check": {
+        "x_nnz_diff": 0,
+        "x_max_abs_diff": 0.0,
+        "label_mismatch": 0,
+        "coord_maxdiff_col_row": 0.0
+      },
+      "candidate_order_metrics": {
+        "official_h5": {
+          "exact_position_match": 0.00028042624789680314,
+          "spearman_rho": -0.011549873809693521
+        },
+        "label_map_file": {
+          "exact_position_match": 0.00028042624789680314,
+          "spearman_rho": -0.011549873809693521
+        },
+        "positions_file": {
+          "exact_position_match": 0.0,
+          "spearman_rho": -0.011609000902266109
+        },
+        "lexicographic": {
+          "exact_position_match": 0.00028042624789680314,
+          "spearman_rho": -0.011549873809693521
+        },
+        "spatial_row_col": {
+          "exact_position_match": 0.00028042624789680314,
+          "spearman_rho": -0.010957131811939164
+        }
+      },
+      "exact_order_match_candidates": [],
+      "order_reconstructable_from_public": false
+    },
+    {
+      "id": "151676",
+      "n_archived": 3431,
+      "ordered_barcode_csv": "d3_ordered_barcodes_151676.csv",
+      "ordered_barcode_csv_sha256": "e201174fa10e2f8d8e3e6268495873196c1bedc332ce72edae1e671c9b7514fd",
+      "rebuilt_input_check": {
+        "x_nnz_diff": 0,
+        "x_max_abs_diff": 0.0,
+        "label_mismatch": 0,
+        "coord_maxdiff_col_row": 0.0
+      },
+      "candidate_order_metrics": {
+        "official_h5": {
+          "exact_position_match": 0.0002914602156805596,
+          "spearman_rho": -0.01785349655905631
+        },
+        "label_map_file": {
+          "exact_position_match": 0.0002914602156805596,
+          "spearman_rho": -0.01785349655905631
+        },
+        "positions_file": {
+          "exact_position_match": 0.0008743806470416788,
+          "spearman_rho": -0.0077744818366045
+        },
+        "lexicographic": {
+          "exact_position_match": 0.0002914602156805596,
+          "spearman_rho": -0.01785349655905631
+        },
+        "spatial_row_col": {
+          "exact_position_match": 0.0,
+          "spearman_rho": -0.0070360518798827385
+        }
+      },
+      "exact_order_match_candidates": [],
+      "order_reconstructable_from_public": false
+    }
+  ]
+}

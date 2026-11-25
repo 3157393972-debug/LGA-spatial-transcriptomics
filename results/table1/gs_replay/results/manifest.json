@@ -1,0 +1,51 @@
+{
+  "analysis": "new Table 1 GS baseline/Harmony reanalysis; not historical numeric replay",
+  "pairs_harmony": {
+    "D1": [
+      "151507->151508",
+      "151508->151509",
+      "151509->151510"
+    ],
+    "D2": [
+      "151669->151670"
+    ],
+    "D3": [
+      "151673->151674"
+    ]
+  },
+  "pairs_baseline": {
+    "D1": "151507->151508",
+    "D2": "151669->151670",
+    "D3": "151673->151674"
+  },
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "rotations_per_seed": 3,
+  "population": "target spots whose true class is also in the source; fixed across methods",
+  "source_sha256": {
+    "run_rotation.py": "8626503becf68771255ef966b532b97eafe60dcba538d836c2281d97528cf5ff",
+    "unified_experiment.py": "e992b7e3f770fe84d87b5be39a843550e68ab0fa7adea297bd5e5b8c15aca785",
+    "code_versions.json": "35b7b1cf4021ee563050eb2ca24351a0b253d85815725270537c6ddb934bc205"
+  },
+  "script_sha256": "6045b9600e53d947ca973ef289067a2f0491ae583f726e177b39f80275b9fe37",
+  "h5ad_sha256": {
+    "151507": "9c6c6db2abad262a69ec3daefed04d8a123871d7961bcc99dc84bff70d374db8",
+    "151508": "88b7b878e537766f5c781a54551c139422ba6d88736a54dd23f88a0f46e14d86",
+    "151509": "ce6affbc29ae6b7bc7ca7f024b1c831c0d3b356a4280a6fb6e1747e0ae9bb903",
+    "151510": "da2b805e4829278667334237eef1a9b08f3eadd3ea05973126335e1a2efe3028",
+    "151669": "89fa4fe93a6ef99f6570815a2680a94235c6fb1169ba54f4d0e66e11eb3dd2f3",
+    "151670": "f3a641445b20f752cde2d73abfa5081b80bf8d5a0cb55aee71e2076dc4588159",
+    "151673": "4df4c3972210b1261e539ffa887c416852ae7e6d09d61dd1533469a3deda80ab",
+    "151674": "138009a9c58feb2050f6d4b4a42a6127c91e10ba16e10d2a5f58fb07f6c1e0ce"
+  },
+  "versions": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "torch": "2.5.1+cu124",
+    "scanpy": "1.11.5",
+    "harmonypy": "2.0.0"
+  }
+}

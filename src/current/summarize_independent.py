@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Descriptive paired summary. Seeds are technical replicates, not donors."""
+"""Descriptive paired summary. Seeds are technical replicates, not donors.
+
+The new default_* fields use Procrustes-only. The archived auto_* fields remain
+the conditional-ZCA comparator at tau=0.1; their values are not relabeled.
+"""
 from pathlib import Path
 import json,csv,sys,statistics
 root=Path(sys.argv[1]) if len(sys.argv)>1 else Path('.')
@@ -10,13 +14,14 @@ for path in sorted(root.glob('pair_*_seed*_*.json')):
  for label,key in [('auto','Auto_conditional'),('no_zca','Auto_procrustes_only'),('always_zca','Auto_always_ZCA'),('oracle','Oracle_conditional')]:
   r[label+'_lt']=sc[key]['metrics']['LT'];r[label+'_balacc']=sc[key]['metrics']['balanced_accuracy']
  r['delta_auto']=r['auto_lt']-r['baseline_lt'];r['delta_no_zca']=r['no_zca_lt']-r['baseline_lt']
+ r['default_lt']=r['no_zca_lt'];r['default_balacc']=r['no_zca_balacc'];r['delta_default']=r['delta_no_zca']
  r['covariance_distance']=sc['Auto_conditional']['diagnostics']['covariance_distance']
  r['zca_triggered']=sc['Auto_conditional']['diagnostics']['whitened']
  rows.append(r)
 if not rows:raise SystemExit('No pair result files')
 with (root/'PAIR_SEED_SUMMARY.csv').open('w',newline='') as f:
  w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-metrics=['baseline_lt','baseline_balacc','auto_lt','auto_balacc','no_zca_lt','no_zca_balacc','always_zca_lt','oracle_lt','delta_auto','delta_no_zca']
+metrics=['baseline_lt','baseline_balacc','auto_lt','auto_balacc','no_zca_lt','no_zca_balacc','always_zca_lt','oracle_lt','delta_auto','delta_no_zca','default_lt','default_balacc','delta_default']
 groups={}
 for r in rows:groups.setdefault((r['donor'],r['pair'],r['model']),[]).append(r)
 paired=[]
@@ -35,9 +40,13 @@ for donor in ['Donor1','Donor2','Donor3']:
      'number_of_pairs':len(records),
      'number_of_seed_pair_records':len([r for r in rows if r['donor']==donor and r['model']==model]),
      'baseline_LT_pair_mean':statistics.mean(r['baseline_lt_seed_mean'] for r in records),
+     'Default_LT_pair_mean':statistics.mean(r['default_lt_seed_mean'] for r in records),
+     'Default_delta_pair_mean':statistics.mean(r['delta_default_seed_mean'] for r in records),
      'Auto_LT_pair_mean':statistics.mean(r['auto_lt_seed_mean'] for r in records),
      'Auto_delta_pair_mean':statistics.mean(r['delta_auto_seed_mean'] for r in records),
      'paired_changes':[{'pair':r['pair'],'delta':r['delta_auto_seed_mean']} for r in records],
+     'recommended_paired_changes':[{'pair':r['pair'],'delta':r['delta_default_seed_mean']} for r in records],
+     'WHITENING_POLICY':'Default = Procrustes-only; Auto_* retains archived conditional-ZCA tau=0.1 comparator.',
      'CAVEAT':'Not independent biological replicates; donor n=1 per entry.'
    }
 (root/'SUMMARY_DESCRIPTIVE.json').write_text(json.dumps(summary,indent=2))
