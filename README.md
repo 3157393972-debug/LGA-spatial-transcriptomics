@@ -16,9 +16,14 @@ The source and target embeddings must have the same latent dimension, with one g
 ```bash
 git clone https://github.com/3157393972-debug/LGA-spatial-transcriptomics.git
 cd LGA-spatial-transcriptomics
+git checkout reviewer-revision-20261125
 conda env create -f environment.yml
 conda activate lga-bib-paper1
 ```
+
+For an exact manuscript-matched checkout, use the full commit SHA cited in the
+paper in place of the branch name. The repository's default branch contains an
+earlier version.
 
 Dependencies and platform setup are described in [Environment](docs/ENVIRONMENT.md).
 
