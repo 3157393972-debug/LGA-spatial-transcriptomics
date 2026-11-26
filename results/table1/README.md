@@ -42,7 +42,8 @@ carried forward as a result of this protocol. Because the historical run was
 not persisted, the replay does not establish that the old 0.188 was itself a
 computational error.
 
-This reanalysis was run and compared on the reproducibility server; it has not
-been independently re-checked by the study authors. The archived
+This reanalysis was run and compared on the reproducibility server. The study
+authors subsequently checked the revised Table 1 result and accepted the
+updated cell. The archived
 `code_versions.json` records `n_rotations: 10`, which differs from the replay
 `N_ROTATIONS = 3`; do not mix the two configurations.
