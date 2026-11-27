@@ -1,0 +1,506 @@
+{
+  "151507": {
+    "n_spots": 4224,
+    "k": 10,
+    "permutation_seed": 7,
+    "P1_fixed_neighbor": {
+      "hist": {
+        "edges_original": 21188,
+        "edges_permuted": 21144,
+        "edge_jaccard_in_spot_id_space": 0.9542055211891792,
+        "edges_lost_after_permutation": 518,
+        "edges_gained_after_permutation": 474
+      },
+      "union": {
+        "edges_original": 22135,
+        "edges_permuted": 22135,
+        "edge_jaccard_in_spot_id_space": 1.0,
+        "edges_lost_after_permutation": 0,
+        "edges_gained_after_permutation": 0
+      }
+    },
+    "P2_stable_id_knn": {
+      "neighbor_set_recovery_after_perm": 1.0,
+      "stable_knn_invariant_to_order": true,
+      "kth_distance_tied_spots": 148,
+      "graphs": {
+        "hist": {
+          "edges_original": 21177,
+          "edges_permuted": 21145,
+          "edge_jaccard_in_spot_id_space": 0.9539242843951985,
+          "edges_lost_after_permutation": 515,
+          "edges_gained_after_permutation": 483
+        },
+        "union": {
+          "edges_original": 22135,
+          "edges_permuted": 22135,
+          "edge_jaccard_in_spot_id_space": 1.0,
+          "edges_lost_after_permutation": 0,
+          "edges_gained_after_permutation": 0
+        }
+      }
+    }
+  },
+  "151508": {
+    "n_spots": 4382,
+    "k": 10,
+    "permutation_seed": 7,
+    "P1_fixed_neighbor": {
+      "hist": {
+        "edges_original": 21936,
+        "edges_permuted": 21961,
+        "edge_jaccard_in_spot_id_space": 0.9561071253509202,
+        "edges_lost_after_permutation": 480,
+        "edges_gained_after_permutation": 505
+      },
+      "union": {
+        "edges_original": 22877,
+        "edges_permuted": 22877,
+        "edge_jaccard_in_spot_id_space": 1.0,
+        "edges_lost_after_permutation": 0,
+        "edges_gained_after_permutation": 0
+      }
+    },
+    "P2_stable_id_knn": {
+      "neighbor_set_recovery_after_perm": 1.0,
+      "stable_knn_invariant_to_order": true,
+      "kth_distance_tied_spots": 81,
+      "graphs": {
+        "hist": {
+          "edges_original": 21938,
+          "edges_permuted": 21964,
+          "edge_jaccard_in_spot_id_space": 0.9562427591123785,
+          "edges_lost_after_permutation": 478,
+          "edges_gained_after_permutation": 504
+        },
+        "union": {
+          "edges_original": 22875,
+          "edges_permuted": 22875,
+          "edge_jaccard_in_spot_id_space": 1.0,
+          "edges_lost_after_permutation": 0,
+          "edges_gained_after_permutation": 0
+        }
+      }
+    }
+  },
+  "151509": {
+    "n_spots": 4787,
+    "k": 10,
+    "permutation_seed": 7,
+    "P1_fixed_neighbor": {
+      "hist": {
+        "edges_original": 23951,
+        "edges_permuted": 23937,
+        "edge_jaccard_in_spot_id_space": 0.9521421874363051,
+        "edges_lost_after_permutation": 594,
+        "edges_gained_after_permutation": 580
+      },
+      "union": {
+        "edges_original": 25085,
+        "edges_permuted": 25085,
+        "edge_jaccard_in_spot_id_space": 1.0,
+        "edges_lost_after_permutation": 0,
+        "edges_gained_after_permutation": 0
+      }
+    },
+    "P2_stable_id_knn": {
+      "neighbor_set_recovery_after_perm": 1.0,
+      "stable_knn_invariant_to_order": true,
+      "kth_distance_tied_spots": 268,
+      "graphs": {
+        "hist": {
+          "edges_original": 23929,
+          "edges_permuted": 23937,
+          "edge_jaccard_in_spot_id_space": 0.9517227319062181,
+          "edges_lost_after_permutation": 588,
+          "edges_gained_after_permutation": 596
+        },
+        "union": {
+          "edges_original": 25082,
+          "edges_permuted": 25082,
+          "edge_jaccard_in_spot_id_space": 1.0,
+          "edges_lost_after_permutation": 0,
+          "edges_gained_after_permutation": 0
+        }
+      }
+    }
+  },
+  "151510": {
+    "n_spots": 4632,
+    "k": 10,
+    "permutation_seed": 7,
+    "P1_fixed_neighbor": {
+      "hist": {
+        "edges_original": 23165,
+        "edges_permuted": 23138,
+        "edge_jaccard_in_spot_id_space": 0.9606622628726287,
+        "edges_lost_after_permutation": 478,
+        "edges_gained_after_permutation": 451
+      },
+      "union": {
+        "edges_original": 24067,
+        "edges_permuted": 24067,
+        "edge_jaccard_in_spot_id_space": 1.0,
+        "edges_lost_after_permutation": 0,
+        "edges_gained_after_permutation": 0
+      }
+    },
+    "P2_stable_id_knn": {
+      "neighbor_set_recovery_after_perm": 1.0,
+      "stable_knn_invariant_to_order": true,
+      "kth_distance_tied_spots": 31,
+      "graphs": {
+        "hist": {
+          "edges_original": 23160,
+          "edges_permuted": 23138,
+          "edge_jaccard_in_spot_id_space": 0.9606996146190657,
+          "edges_lost_after_permutation": 475,
+          "edges_gained_after_permutation": 453
+        },
+        "union": {
+          "edges_original": 24069,
+          "edges_permuted": 24069,
+          "edge_jaccard_in_spot_id_space": 1.0,
+          "edges_lost_after_permutation": 0,
+          "edges_gained_after_permutation": 0
+        }
+      }
+    }
+  },
+  "151669": {
+    "n_spots": 3660,
+    "k": 10,
+    "permutation_seed": 7,
+    "P1_fixed_neighbor": {
+      "hist": {
+        "edges_original": 18300,
+        "edges_permuted": 18302,
+        "edge_jaccard_in_spot_id_space": 0.9527315407597098,
+        "edges_lost_after_permutation": 442,
+        "edges_gained_after_permutation": 444
+      },
+      "union": {
+        "edges_original": 19183,
+        "edges_permuted": 19183,
+        "edge_jaccard_in_spot_id_space": 1.0,
+        "edges_lost_after_permutation": 0,
+        "edges_gained_after_permutation": 0
+      }
+    },
+    "P2_stable_id_knn": {
+      "neighbor_set_recovery_after_perm": 1.0,
+      "stable_knn_invariant_to_order": true,
+      "kth_distance_tied_spots": 438,
+      "graphs": {
+        "hist": {
+          "edges_original": 18301,
+          "edges_permuted": 18298,
+          "edge_jaccard_in_spot_id_space": 0.9533009553290281,
+          "edges_lost_after_permutation": 439,
+          "edges_gained_after_permutation": 436
+        },
+        "union": {
+          "edges_original": 19174,
+          "edges_permuted": 19174,
+          "edge_jaccard_in_spot_id_space": 1.0,
+          "edges_lost_after_permutation": 0,
+          "edges_gained_after_permutation": 0
+        }
+      }
+    }
+  },
+  "151670": {
+    "n_spots": 3497,
+    "k": 10,
+    "permutation_seed": 7,
+    "P1_fixed_neighbor": {
+      "hist": {
+        "edges_original": 17460,
+        "edges_permuted": 17438,
+        "edge_jaccard_in_spot_id_space": 0.9500447027268664,
+        "edges_lost_after_permutation": 458,
+        "edges_gained_after_permutation": 436
+      },
+      "union": {
+        "edges_original": 18408,
+        "edges_permuted": 18408,
+        "edge_jaccard_in_spot_id_space": 1.0,
+        "edges_lost_after_permutation": 0,
+        "edges_gained_after_permutation": 0
+      }
+    },
+    "P2_stable_id_knn": {
+      "neighbor_set_recovery_after_perm": 1.0,
+      "stable_knn_invariant_to_order": true,
+      "kth_distance_tied_spots": 239,
+      "graphs": {
+        "hist": {
+          "edges_original": 17468,
+          "edges_permuted": 17436,
+          "edge_jaccard_in_spot_id_space": 0.949508489722967,
+          "edges_lost_after_permutation": 468,
+          "edges_gained_after_permutation": 436
+        },
+        "union": {
+          "edges_original": 18409,
+          "edges_permuted": 18409,
+          "edge_jaccard_in_spot_id_space": 1.0,
+          "edges_lost_after_permutation": 0,
+          "edges_gained_after_permutation": 0
+        }
+      }
+    }
+  },
+  "151671": {
+    "n_spots": 4109,
+    "k": 10,
+    "permutation_seed": 7,
+    "P1_fixed_neighbor": {
+      "hist": {
+        "edges_original": 20524,
+        "edges_permuted": 20532,
+        "edge_jaccard_in_spot_id_space": 0.9572845156369184,
+        "edges_lost_after_permutation": 444,
+        "edges_gained_after_permutation": 452
+      },
+      "union": {
+        "edges_original": 21427,
+        "edges_permuted": 21427,
+        "edge_jaccard_in_spot_id_space": 1.0,
+        "edges_lost_after_permutation": 0,
+        "edges_gained_after_permutation": 0
+      }
+    },
+    "P2_stable_id_knn": {
+      "neighbor_set_recovery_after_perm": 1.0,
+      "stable_knn_invariant_to_order": true,
+      "kth_distance_tied_spots": 610,
+      "graphs": {
+        "hist": {
+          "edges_original": 20515,
+          "edges_permuted": 20535,
+          "edge_jaccard_in_spot_id_space": 0.9568118981790447,
+          "edges_lost_after_permutation": 443,
+          "edges_gained_after_permutation": 463
+        },
+        "union": {
+          "edges_original": 21424,
+          "edges_permuted": 21424,
+          "edge_jaccard_in_spot_id_space": 1.0,
+          "edges_lost_after_permutation": 0,
+          "edges_gained_after_permutation": 0
+        }
+      }
+    }
+  },
+  "151672": {
+    "n_spots": 4013,
+    "k": 10,
+    "permutation_seed": 7,
+    "P1_fixed_neighbor": {
+      "hist": {
+        "edges_original": 20079,
+        "edges_permuted": 20012,
+        "edge_jaccard_in_spot_id_space": 0.9495720676911107,
+        "edges_lost_after_permutation": 552,
+        "edges_gained_after_permutation": 485
+      },
+      "union": {
+        "edges_original": 21093,
+        "edges_permuted": 21093,
+        "edge_jaccard_in_spot_id_space": 1.0,
+        "edges_lost_after_permutation": 0,
+        "edges_gained_after_permutation": 0
+      }
+    },
+    "P2_stable_id_knn": {
+      "neighbor_set_recovery_after_perm": 1.0,
+      "stable_knn_invariant_to_order": true,
+      "kth_distance_tied_spots": 306,
+      "graphs": {
+        "hist": {
+          "edges_original": 20069,
+          "edges_permuted": 20017,
+          "edge_jaccard_in_spot_id_space": 0.949518529325941,
+          "edges_lost_after_permutation": 545,
+          "edges_gained_after_permutation": 493
+        },
+        "union": {
+          "edges_original": 21093,
+          "edges_permuted": 21093,
+          "edge_jaccard_in_spot_id_space": 1.0,
+          "edges_lost_after_permutation": 0,
+          "edges_gained_after_permutation": 0
+        }
+      }
+    }
+  },
+  "151673": {
+    "n_spots": 3611,
+    "k": 10,
+    "permutation_seed": 7,
+    "P1_fixed_neighbor": {
+      "hist": {
+        "edges_original": 18046,
+        "edges_permuted": 18032,
+        "edge_jaccard_in_spot_id_space": 0.9650326797385621,
+        "edges_lost_after_permutation": 328,
+        "edges_gained_after_permutation": 314
+      },
+      "union": {
+        "edges_original": 18703,
+        "edges_permuted": 18703,
+        "edge_jaccard_in_spot_id_space": 1.0,
+        "edges_lost_after_permutation": 0,
+        "edges_gained_after_permutation": 0
+      }
+    },
+    "P2_stable_id_knn": {
+      "neighbor_set_recovery_after_perm": 1.0,
+      "stable_knn_invariant_to_order": true,
+      "kth_distance_tied_spots": 10,
+      "graphs": {
+        "hist": {
+          "edges_original": 18044,
+          "edges_permuted": 18032,
+          "edge_jaccard_in_spot_id_space": 0.9649237472766885,
+          "edges_lost_after_permutation": 328,
+          "edges_gained_after_permutation": 316
+        },
+        "union": {
+          "edges_original": 18702,
+          "edges_permuted": 18702,
+          "edge_jaccard_in_spot_id_space": 1.0,
+          "edges_lost_after_permutation": 0,
+          "edges_gained_after_permutation": 0
+        }
+      }
+    }
+  },
+  "151674": {
+    "n_spots": 3635,
+    "k": 10,
+    "permutation_seed": 7,
+    "P1_fixed_neighbor": {
+      "hist": {
+        "edges_original": 18198,
+        "edges_permuted": 18119,
+        "edge_jaccard_in_spot_id_space": 0.9601144214162349,
+        "edges_lost_after_permutation": 409,
+        "edges_gained_after_permutation": 330
+      },
+      "union": {
+        "edges_original": 18932,
+        "edges_permuted": 18932,
+        "edge_jaccard_in_spot_id_space": 1.0,
+        "edges_lost_after_permutation": 0,
+        "edges_gained_after_permutation": 0
+      }
+    },
+    "P2_stable_id_knn": {
+      "neighbor_set_recovery_after_perm": 1.0,
+      "stable_knn_invariant_to_order": true,
+      "kth_distance_tied_spots": 10,
+      "graphs": {
+        "hist": {
+          "edges_original": 18198,
+          "edges_permuted": 18120,
+          "edge_jaccard_in_spot_id_space": 0.9600626045658157,
+          "edges_lost_after_permutation": 409,
+          "edges_gained_after_permutation": 331
+        },
+        "union": {
+          "edges_original": 18932,
+          "edges_permuted": 18932,
+          "edge_jaccard_in_spot_id_space": 1.0,
+          "edges_lost_after_permutation": 0,
+          "edges_gained_after_permutation": 0
+        }
+      }
+    }
+  },
+  "151675": {
+    "n_spots": 3566,
+    "k": 10,
+    "permutation_seed": 7,
+    "P1_fixed_neighbor": {
+      "hist": {
+        "edges_original": 17819,
+        "edges_permuted": 17821,
+        "edge_jaccard_in_spot_id_space": 0.9586722356561882,
+        "edges_lost_after_permutation": 375,
+        "edges_gained_after_permutation": 377
+      },
+      "union": {
+        "edges_original": 18553,
+        "edges_permuted": 18553,
+        "edge_jaccard_in_spot_id_space": 1.0,
+        "edges_lost_after_permutation": 0,
+        "edges_gained_after_permutation": 0
+      }
+    },
+    "P2_stable_id_knn": {
+      "neighbor_set_recovery_after_perm": 1.0,
+      "stable_knn_invariant_to_order": true,
+      "kth_distance_tied_spots": 16,
+      "graphs": {
+        "hist": {
+          "edges_original": 17816,
+          "edges_permuted": 17821,
+          "edge_jaccard_in_spot_id_space": 0.9588303193535975,
+          "edges_lost_after_permutation": 372,
+          "edges_gained_after_permutation": 377
+        },
+        "union": {
+          "edges_original": 18551,
+          "edges_permuted": 18551,
+          "edge_jaccard_in_spot_id_space": 1.0,
+          "edges_lost_after_permutation": 0,
+          "edges_gained_after_permutation": 0
+        }
+      }
+    }
+  },
+  "151676": {
+    "n_spots": 3430,
+    "k": 10,
+    "permutation_seed": 7,
+    "P1_fixed_neighbor": {
+      "hist": {
+        "edges_original": 17180,
+        "edges_permuted": 17128,
+        "edge_jaccard_in_spot_id_space": 0.9579956625955941,
+        "edges_lost_after_permutation": 394,
+        "edges_gained_after_permutation": 342
+      },
+      "union": {
+        "edges_original": 17870,
+        "edges_permuted": 17870,
+        "edge_jaccard_in_spot_id_space": 1.0,
+        "edges_lost_after_permutation": 0,
+        "edges_gained_after_permutation": 0
+      }
+    },
+    "P2_stable_id_knn": {
+      "neighbor_set_recovery_after_perm": 1.0,
+      "stable_knn_invariant_to_order": true,
+      "kth_distance_tied_spots": 16,
+      "graphs": {
+        "hist": {
+          "edges_original": 17183,
+          "edges_permuted": 17127,
+          "edge_jaccard_in_spot_id_space": 0.9576629008330481,
+          "edges_lost_after_permutation": 399,
+          "edges_gained_after_permutation": 343
+        },
+        "union": {
+          "edges_original": 17872,
+          "edges_permuted": 17872,
+          "edge_jaccard_in_spot_id_space": 1.0,
+          "edges_lost_after_permutation": 0,
+          "edges_gained_after_permutation": 0
+        }
+      }
+    }
+  }
+}
