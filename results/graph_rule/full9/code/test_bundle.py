@@ -7,6 +7,7 @@ import unittest
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = ROOT.parents[2]
 
 
 def load(name, path):
@@ -19,7 +20,7 @@ def load(name, path):
 class BundleChecks(unittest.TestCase):
     def test_full_pair_matrix_and_hashes(self):
         p = load('paired', ROOT / 'code/paired_graph_rule_sensitivity.py')
-        rows = json.loads((ROOT / 'repo/data/paper1_input_manifest.json').read_text())['files']
+        rows = json.loads((REPO_ROOT / 'data/paper1_input_manifest.json').read_text())['files']
         expected = {r['id']: r['sha256'] for r in rows if r['id'] in p.EXPECTED_H5AD}
         self.assertEqual(len(p.PAIRS), 9)
         self.assertEqual(len(p.EXPECTED_H5AD), 12)
@@ -35,7 +36,7 @@ class BundleChecks(unittest.TestCase):
         patcher = load('patcher', ROOT / 'code/prepare_union_modules.py')
         core = load('core', ROOT / 'code/paired_graph_core.py')
         with tempfile.TemporaryDirectory() as temp:
-            rows = patcher.generate(ROOT / 'repo', Path(temp) / 'union')
+            rows = patcher.generate(REPO_ROOT, Path(temp) / 'union')
             self.assertEqual(len(rows),4)
             module = Path(temp) / 'union/src/archive_original/run_rotation.py'
             tree = ast.parse(module.read_text())
@@ -50,7 +51,7 @@ class BundleChecks(unittest.TestCase):
 
     def test_completion_is_canonical(self):
         x = load('new_independent', ROOT / 'code/independent_graph_rule_sensitivity.py')
-        original = load('released_independent', ROOT / 'repo/src/current/paper1_independent_jsonfixed.py')
+        original = load('released_independent', REPO_ROOT / 'src/current/paper1_independent_jsonfixed.py')
         rng = np.random.default_rng(42)
         Cs, Ct = rng.normal(size=(7, 32)), rng.normal(size=(7, 32))
         a, ra = x.canonical_rotation(Cs, Ct)
@@ -61,7 +62,7 @@ class BundleChecks(unittest.TestCase):
 
     def test_canonical_posthoc_matches_released_code(self):
         x = load('new_posthoc', ROOT / 'code/independent_graph_rule_sensitivity.py')
-        original = load('released_posthoc', ROOT / 'repo/src/current/paper1_independent_jsonfixed.py')
+        original = load('released_posthoc', REPO_ROOT / 'src/current/paper1_independent_jsonfixed.py')
         rng = np.random.default_rng(101)
         source, target = rng.normal(size=(140,32)), rng.normal(size=(147,32))
         gs = np.arange(len(source)) % 7; gt = np.arange(len(target)) % 7
