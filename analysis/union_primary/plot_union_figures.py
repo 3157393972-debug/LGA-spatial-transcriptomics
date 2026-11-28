@@ -19,6 +19,9 @@ plt.rcParams.update({'font.family':'DejaVu Serif','font.size':10,'axes.spines.to
  'axes.spines.right':False,'savefig.bbox':'tight','axes.labelsize':10,'legend.fontsize':8})
 
 def save(fig,folder,name):
+    if folder == 'fig2' and name in {'fig2_a','fig2_b','fig2_c','fig2_d'}:
+        fig.text(.01,.99,f'({name[-1].upper()})',ha='left',va='top',
+                 fontsize=10,fontweight='bold')
     out=FIG/folder/f'{name}.eps'
     out.parent.mkdir(parents=True,exist_ok=True)
     fig.savefig(out,format='eps',bbox_inches='tight')
