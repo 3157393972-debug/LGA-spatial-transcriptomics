@@ -95,32 +95,44 @@ fig,ax=plt.subplots(figsize=(5,4.1))
 for di,d in enumerate(('D1','D2','D3')):
     v=AUD['paired'][d]; y=2-di; c=ORANGE if d=='D2' else COLOR[d]
     lo=v['mdiag_rot']['mean'];hi=v['mdiag_orig']['mean']
-    ax.plot([-.055,hi],[y+.13,y+.13],color=c,lw=.8)
-    ax.plot([-.055,lo],[y-.13,y-.13],color=c,lw=.8)
-    ax.scatter(lo,y-.13,s=16,color=c,zorder=4)
-    ax.scatter(hi,y+.13,s=17,facecolor='white',edgecolor=c,linewidth=.8,zorder=4)
-    ax.text(-.38,y,d,color=c,ha='center',va='center',fontweight='bold',fontsize=8)
-    ax.text(-.25,y+.13,'Original',fontsize=6,va='center')
-    ax.text(-.25,y-.13,'Rotated',fontsize=6,va='center')
-    ax.text(lo,y-.28,f'{lo:.3f}',fontsize=6,color=c,ha='center')
-    ax.text(hi,y+.23,f'{hi:.3f}',fontsize=6,color=c,ha='center')
-ax.axvline(0,color='0.65',ls=':',lw=.8);ax.set_yticks([]);ax.set_xlabel('Layer centroid similarity ($M_{diag}$)')
-ax.annotate('Low correspondence',xy=(-.15,2.57),xytext=(-.15,2.57),color=COLOR['D1'],fontsize=6,ha='center')
-ax.annotate('High correspondence',xy=(.45,2.57),xytext=(.45,2.57),color='firebrick',fontsize=6,ha='center')
-ax.set_xlim(-.45,1);ax.set_ylim(-.55,2.7)
-fig.tight_layout();save(fig,'fig2','fig2_c')
+    ax.plot([-.25,hi],[y+.13,y+.13],color=c,lw=.85)
+    ax.plot([lo,0],[y-.13,y-.13],color=c,lw=.85)
+    ax.scatter(lo,y-.13,s=17,color=c,zorder=4)
+    ax.scatter(hi,y+.13,s=20,facecolor='white',edgecolor=c,linewidth=.85,zorder=4)
+    ax.plot([-.43,-.43],[y-.22,y+.22],color=c,lw=.85)
+    ax.plot([-.43,-.42],[y-.22,y-.22],color=c,lw=.85)
+    ax.plot([-.43,-.42],[y+.22,y+.22],color=c,lw=.85)
+    ax.text(-.50,y,d,color=c,ha='center',va='center',fontweight='bold',fontsize=8)
+    ax.text(-.40,y+.13,'Original',fontsize=6,va='center',ha='left')
+    ax.text(-.40,y-.13,'Rotated',fontsize=6,va='center',ha='left')
+    ax.text(lo-.02,y-.28,f'{lo:.3f}',fontsize=6,color=c,ha='center')
+    ax.text(hi,y-.02,f'{hi:.3f}',fontsize=6,color=c,ha='center')
+ax.axvline(0,color='0.35',ls=':',lw=.85);ax.set_yticks([]);ax.set_xlabel('Layer centroid similarity (Mdiag)')
+ax.annotate('Low correspondence',xy=(-.43,2.48),xytext=(-.19,2.48),
+            arrowprops={'arrowstyle':'-|>','lw':.7,'color':'#233c8b'},
+            color='#233c8b',fontsize=6,ha='center',va='bottom')
+ax.annotate('High correspondence',xy=(.64,2.48),xytext=(.38,2.48),
+            arrowprops={'arrowstyle':'-|>','lw':.7,'color':'firebrick'},
+            color='firebrick',fontsize=6,ha='center',va='bottom')
+ax.set_xlim(-.54,1);ax.set_ylim(-.45,2.65)
+ax.spines['left'].set_visible(False);ax.tick_params(axis='y',left=False)
+fig.subplots_adjust(left=.12,right=.95,bottom=.22,top=.81);save(fig,'fig2','fig2_c')
 
 fig,ax=plt.subplots(figsize=(5,4.1))
 for j,p in enumerate(PM):
     y=8-j; c=ORANGE if p['donor']=='D2' else COLOR[p['donor']]
     ax.plot([p['lt_rot'],p['lt_orig']],[y,y],color=c,alpha=.7,lw=.8)
     ax.scatter(p['lt_rot'],y,color=c,s=13);ax.scatter(p['lt_orig'],y,facecolor='white',edgecolor=c,s=13,linewidth=.8)
-for y in [5.5,2.5]:ax.axhline(y,color='0.88',lw=.6)
+for y in [5.5,2.5]:ax.axhline(y,color='0.89',lw=.6)
 ax.scatter([],[],facecolor='white',edgecolor='0.3',s=14,label='Original')
 ax.scatter([],[],color='0.3',s=14,label='Rotated')
 ax.legend(frameon=False,fontsize=7,loc='upper right')
-ax.set_yticks([7,4,1],['D1','D2','D3'],fontweight='bold');ax.set_xlabel('Label-transfer accuracy (LT)');ax.set_xlim(0,.78)
-fig.tight_layout();save(fig,'fig2','fig2_d')
+ax.set_yticks([]);ax.set_xlabel('Label-transfer accuracy (LT)');ax.set_xlim(0,.78)
+ax.spines['left'].set_visible(False);ax.tick_params(axis='y',left=False)
+for y,d in [(7,'D1'),(4,'D2'),(1,'D3')]:
+    ax.text(-.07,y,d,transform=ax.get_yaxis_transform(),va='center',ha='left',
+            fontsize=8,fontweight='bold')
+fig.subplots_adjust(left=.13,right=.94,bottom=.21,top=.80);save(fig,'fig2','fig2_d')
 
 donor_plot(('lt_orig','lt_rot','lt_lga_auto_gt','lt_lga_oracle'),('Original','Rotated','LGA-Auto','LGA-Oracle'),('fig3','fig3_a'),'Label-transfer accuracy (LT)',(0,.82))
 fig,ax=plt.subplots(figsize=(5,3.8));x=np.arange(3)
@@ -177,22 +189,26 @@ for j,p in enumerate(PM):
                  ms=4,capsize=2,elinewidth=.9,color=COLOR[d])
 ax.set_xticks(range(9),[f"{p['donor']}-{p['index']}" for p in PM])
 for j in (2.5,5.5):ax.axvline(j,color='0.8',ls=':',lw=.8)
-ax.set_xlabel('Section pair');ax.set_ylabel('Anatomical layer centroid similarity ($M_{diag}$)');ax.set_ylim(.85,1.01)
+ax.set_xlabel('Section pair',fontweight='bold');ax.set_ylabel('Anatomical layer centroid similarity ($M_{diag}$)',fontweight='bold')
+ax.set_ylim(.85,1.005);ax.set_yticks([.85,.90,.95,1.00])
+ax.spines['left'].set_linewidth(1.15);ax.spines['bottom'].set_linewidth(1.15)
 ax.grid(axis='y',color='0.88',lw=.6)
 for d in ('D1','D2','D3'):ax.scatter([],[],color=COLOR[d],marker=MARKER[d],s=14,label=d.replace('D','Donor '))
-ax.legend(frameon=False,fontsize=7,loc='lower right')
+ax.legend(frameon=False,fontsize=8,loc='lower right')
 fig.tight_layout();save(fig,'fig4','fig4_c')
 fig,ax=plt.subplots(figsize=(5.5,3.65))
 for j,p in enumerate(PM):
     val=100*p['f_zca']; ax.bar(j,val,color=COLOR[p['donor']],edgecolor='black',linewidth=.6,width=.62)
-    ax.text(j,val+(1.3 if val>=0 else -2.5),f'{val:.1f}',ha='center',va='bottom' if val>=0 else 'top',fontsize=7)
+    ax.text(j,val+(1.3 if val>=0 else -2.5),f'{val:.1f}',ha='center',va='bottom' if val>=0 else 'top',fontsize=8,fontweight='bold')
 for j in (2.5,5.5):ax.axvline(j,color='0.8',ls=':',lw=.8)
 ax.axhline(0,color='0.4',lw=.8);ax.set_xticks(range(9),[f"{p['donor']}-{p['index']}" for p in PM])
-ax.set_xlabel('Section pair');ax.set_ylabel('ZCA contribution to\nLGA-Oracle LT recovery (%)')
+ax.set_xlabel('Section pair',fontweight='bold');ax.set_ylabel('ZCA contribution to\nLGA-Oracle LT recovery (%)',fontweight='bold')
+ax.set_ylim(-30,35);ax.set_yticks([-30,-20,-10,0,10,20,30]);ax.spines['left'].set_linewidth(1.15)
+ax.spines['bottom'].set_linewidth(1.15)
 ax.grid(axis='y',color='0.9',lw=.5)
 from matplotlib.patches import Patch
 ax.legend(handles=[Patch(facecolor=COLOR[d],edgecolor='black',label=d.replace('D','Donor '))
-                   for d in ('D1','D2','D3')],frameon=False,fontsize=7,loc='lower right')
+                   for d in ('D1','D2','D3')],frameon=False,fontsize=8,loc='lower right')
 fig.tight_layout();save(fig,'fig4','fig4_d')
 
 encoder=json.loads((RAW/'diagnostics'/'encoder_sharing.json').read_text())['results']
