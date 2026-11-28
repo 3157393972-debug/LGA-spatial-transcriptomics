@@ -19,7 +19,7 @@ plt.rcParams.update({'font.family':'DejaVu Serif','font.size':10,'axes.spines.to
  'axes.spines.right':False,'savefig.bbox':'tight','axes.labelsize':10,'legend.fontsize':8})
 
 def save(fig,folder,name):
-    if folder == 'fig2' and name in {'fig2_a','fig2_b','fig2_c','fig2_d'}:
+    if folder in {'fig2','fig3','fig4'} and name[-1] in 'abcd':
         fig.text(.01,.99,f'({name[-1].upper()})',ha='left',va='top',
                  fontsize=10,fontweight='bold')
     out=FIG/folder/f'{name}.eps'
@@ -84,6 +84,9 @@ for di,d in enumerate(('D1','D2','D3')):
     ax.text(lo,y-.32,f'{lo:.3f}',fontsize=7,color=COLOR[d],ha='center')
     ax.text(hi,y+.25,f'{hi:.3f}',fontsize=7,color=COLOR[d],ha='center')
 ax.axvline(0,color='0.7',ls='--');ax.set_yticks([2,1,0],['D1','D2','D3']);ax.set_xlabel('Layer centroid similarity ($M_{diag}$)')
+ax.text(.17,2.55,'Low correspondence',fontsize=7,color=COLOR['D1'],ha='center')
+ax.text(.60,2.55,'High correspondence',fontsize=7,color=COLOR['D2'],ha='center')
+ax.set_ylim(-.65,2.7)
 fig.tight_layout();save(fig,'fig2','fig2_c')
 
 fig,ax=plt.subplots(figsize=(5,3.25))
@@ -91,6 +94,9 @@ for j,p in enumerate(PM):
     y=8-j; c=COLOR[p['donor']]
     ax.plot([p['lt_rot'],p['lt_orig']],[y,y],color=c,alpha=.75)
     ax.scatter(p['lt_rot'],y,color=c,s=25);ax.scatter(p['lt_orig'],y,facecolor='white',edgecolor=c,s=28)
+ax.scatter([],[],color='0.4',s=25,label='Rotated')
+ax.scatter([],[],facecolor='white',edgecolor='0.4',s=28,label='Original')
+ax.legend(frameon=False,fontsize=7,loc='upper right')
 ax.set_yticks([7,4,1],['D1','D2','D3']);ax.set_xlabel('Label-transfer accuracy (LT)');ax.set_xlim(0,.8)
 fig.tight_layout();save(fig,'fig2','fig2_d')
 
@@ -110,13 +116,17 @@ for di,d in enumerate(('D1','D2','D3')):
         ax.scatter(np.full(9,xi)+np.linspace(-.08,.08,9)+(di-1)*.13,vals,s=13,color=COLOR[d],alpha=.75)
         ax.plot([xi-.12,xi+.12],[st.mean(vals)]*2,color=COLOR[d],lw=2)
 ax.axhline(0,color='0.7',ls='--');ax.set_xticks(range(3),['Rotated','LGA-Auto','LGA-Oracle'])
-ax.set_ylabel('Centroid similarity ($M_{diag}$)');fig.tight_layout();save(fig,'fig3','fig3_c')
+ax.set_ylabel('Centroid similarity ($M_{diag}$)')
+for d in ('D1','D2','D3'):ax.scatter([],[],color=COLOR[d],s=14,label=d)
+ax.legend(frameon=False,fontsize=7,loc='upper left');fig.tight_layout();save(fig,'fig3','fig3_c')
 
 fig,ax=plt.subplots(figsize=(5,3.25))
 for p in PM:
     ax.plot(range(3),[p[k] for k in ('lt_rot','lt_zca_only','lt_lga_oracle')],
       marker='o',ms=4,alpha=.55,color=COLOR[p['donor']])
 ax.set_xticks(range(3),['Perturbed','+ ZCA','+ Procrustes']);ax.set_ylabel('Label-transfer accuracy (LT)')
+for d in ('D1','D2','D3'):ax.plot([],[],color=COLOR[d],label=d)
+ax.legend(frameon=False,fontsize=7,loc='upper left')
 fig.tight_layout();save(fig,'fig4','fig4_a')
 fig,ax=plt.subplots(figsize=(5,3.25))
 for i,d in enumerate(('D1','D2','D3')):
@@ -136,13 +146,18 @@ for j,p in enumerate(PM):
     ax.errorbar(j,p['mdiag_lga_oracle'],yerr=p['mdiag_lga_oracle_sd'],fmt='o',capsize=3,color=COLOR[p['donor']])
 ax.set_xticks(range(9),[f"{p['donor']}-{p['index']}" for p in PM],rotation=35)
 ax.set_ylabel('Anatomical centroid similarity ($M_{diag}$)');ax.set_ylim(.85,1.01)
+for d in ('D1','D2','D3'):ax.scatter([],[],color=COLOR[d],s=14,label=d)
+ax.legend(frameon=False,fontsize=7,loc='lower right')
 fig.tight_layout();save(fig,'fig4','fig4_c')
 fig,ax=plt.subplots(figsize=(5,3.25))
 for j,p in enumerate(PM):
     val=100*p['f_zca']; ax.bar(j,val,color=COLOR[p['donor']],edgecolor='black',linewidth=.5)
     ax.text(j,val+(1.3 if val>=0 else -2.5),f'{val:.1f}',ha='center',va='bottom' if val>=0 else 'top',fontsize=7)
 ax.axhline(0,color='black',lw=.8);ax.set_xticks(range(9),[f"{p['donor']}-{p['index']}" for p in PM],rotation=35)
-ax.set_ylabel('ZCA share of Oracle recovery (%)');fig.tight_layout();save(fig,'fig4','fig4_d')
+ax.set_ylabel('ZCA share of Oracle recovery (%)')
+for d in ('D1','D2','D3'):ax.bar([],[],color=COLOR[d],label=d)
+ax.legend(frameon=False,fontsize=7,loc='upper left')
+fig.tight_layout();save(fig,'fig4','fig4_d')
 
 encoder=json.loads((RAW/'diagnostics'/'encoder_sharing.json').read_text())['results']
 group=defaultdict(list)
