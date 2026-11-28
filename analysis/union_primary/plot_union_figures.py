@@ -7,13 +7,14 @@ import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.colors import to_rgb
 
 HERE=Path(__file__).resolve().parents[2]
 FIG=HERE/'figures_generated'/'union_primary'
 RAW=HERE/'results'/'union_primary'
 AUD=json.loads((RAW/'union_revision_numeric_audit.json').read_text())
 PAIRED={d:json.loads((RAW/'paired'/f'donor{i}_unified.json').read_text()) for i,d in enumerate(('D1','D2','D3'),1)}
-COLOR={'D1':'#2878B5','D2':'#D05252','D3':'#24834D'}
+COLOR={'D1':'#2878B5','D2':'#EE8730','D3':'#24834D'}
 plt.rcParams.update({'font.family':'DejaVu Serif','font.size':10,'axes.spines.top':False,
  'axes.spines.right':False,'savefig.bbox':'tight','axes.labelsize':10,'legend.fontsize':8})
 
@@ -51,25 +52,35 @@ def donor_plot(keys, labels, output, ylabel,ylim=None):
     if ylim:ax.set_ylim(*ylim)
     ax.legend(frameon=False,loc='best');fig.tight_layout();save(fig,*output)
 
-# Fig. 2A: preserve individual technical repeat distribution and donor means.
+# Fig. 2A: retain the submitted violin-plus-points design.
 fig,ax=plt.subplots(figsize=(5,3.25))
 for di,d in enumerate(('D1','D2','D3')):
     for xi,k in enumerate(('probe_orig','probe_rot')):
         vals=np.array([r[k] for r in PAIRED[d]])
         xpos=xi+(di-1)*.18
+        violin=ax.violinplot([vals],positions=[xpos],widths=.16,showextrema=False)
+        for body in violin['bodies']:
+            base=np.array(to_rgb(COLOR[d]));body.set_facecolor(tuple(.22*base+.78))
+            body.set_edgecolor('none')
         ax.scatter(np.full(9,xpos)+np.linspace(-.025,.025,9),vals,alpha=.55,s=15,color=COLOR[d])
         ax.errorbar(xpos,vals.mean(),yerr=vals.std(),marker='o',color=COLOR[d],capsize=2)
-ax.set_xticks([0,1],['Original','Rotated']);ax.set_ylabel('Probe accuracy');ax.set_ylim(.55,.85)
+for d in ('D1','D2','D3'):ax.scatter([],[],color=COLOR[d],s=14,label=d)
+ax.set_xticks([0,1],['Original','Rotated']);ax.set_ylabel('Probe accuracy');ax.set_ylim(.60,.85)
+ax.legend(frameon=False,fontsize=7,loc='upper right')
 fig.tight_layout();save(fig,'fig2','fig2_a')
 donor_plot(('lt_orig','lt_rot'),('Original','Rotated'),('fig2','fig2_b'),'Label-transfer accuracy (LT)',(0,.78))
 
+# Fig. 2C: retain the submitted donor-wise connected original/rotated layout.
 fig,ax=plt.subplots(figsize=(5,3.25))
 for di,d in enumerate(('D1','D2','D3')):
     v=AUD['paired'][d]; y=2-di
-    ax.plot([v['mdiag_rot']['mean'],v['mdiag_orig']['mean']],[y-.15,y+.15],color=COLOR[d],alpha=.65)
-    for k,dy,fill in [('mdiag_rot',-.15,True),('mdiag_orig',.15,False)]:
-        ax.scatter(v[k]['mean'],y+dy,s=55,color=COLOR[d] if fill else 'white',edgecolor=COLOR[d],zorder=4)
-ax.axvline(0,color='0.7',ls='--');ax.set_yticks([2,1,0],['Donor 1','Donor 2','Donor 3']);ax.set_xlabel('Layer centroid similarity ($M_{diag}$)')
+    lo=v['mdiag_rot']['mean'];hi=v['mdiag_orig']['mean']
+    ax.plot([lo,hi],[y-.15,y+.15],color=COLOR[d],alpha=.7)
+    ax.scatter(lo,y-.15,s=36,color=COLOR[d],zorder=4)
+    ax.scatter(hi,y+.15,s=36,facecolor='white',edgecolor=COLOR[d],zorder=4)
+    ax.text(lo,y-.32,f'{lo:.3f}',fontsize=7,color=COLOR[d],ha='center')
+    ax.text(hi,y+.25,f'{hi:.3f}',fontsize=7,color=COLOR[d],ha='center')
+ax.axvline(0,color='0.7',ls='--');ax.set_yticks([2,1,0],['D1','D2','D3']);ax.set_xlabel('Layer centroid similarity ($M_{diag}$)')
 fig.tight_layout();save(fig,'fig2','fig2_c')
 
 fig,ax=plt.subplots(figsize=(5,3.25))
@@ -83,7 +94,8 @@ fig.tight_layout();save(fig,'fig2','fig2_d')
 donor_plot(('lt_orig','lt_rot','lt_lga_auto_gt','lt_lga_oracle'),('Original','Rotated','LGA-Auto','LGA-Oracle'),('fig3','fig3_a'),'Label-transfer accuracy (LT)',(0,.82))
 fig,ax=plt.subplots(figsize=(5,3.2));x=np.arange(3)
 vals=[100*AUD['paired'][d]['recovery_auto'] for d in ('D1','D2','D3')]
-ax.bar(x,vals,color=[COLOR[d] for d in ('D1','D2','D3')],width=.6,edgecolor='black',linewidth=.45)
+ax.bar(x,vals,color=[COLOR[d] for d in ('D1','D2','D3')],width=.6,edgecolor='black',linewidth=.45,
+       hatch=['////','////','////'])
 for i,v in enumerate(vals):ax.text(i,v+1,f'{v:.1f}%',ha='center')
 ax.set_xticks(x,['Donor 1','Donor 2','Donor 3']);ax.set_ylim(0,100);ax.set_ylabel('LGA-Auto recovery (%)')
 fig.tight_layout();save(fig,'fig3','fig3_b')
@@ -112,7 +124,10 @@ for i,d in enumerate(('D1','D2','D3')):
     ax.scatter(i-.12,100*(1-f),color=COLOR[d],edgecolor='black',s=85,marker='s',zorder=5)
     ax.scatter(i+.12,100*f,color=COLOR[d],edgecolor='black',s=85,marker='o',zorder=5)
 ax.axhline(0,color='0.6',lw=.8);ax.set_xticks(range(3),['Donor 1','Donor 2','Donor 3'])
-ax.set_ylabel('Share of Oracle recovery (%)');fig.tight_layout();save(fig,'fig4','fig4_b')
+ax.set_ylabel('Share of Oracle recovery (%)');ax.set_ylim(-25,125)
+ax.scatter([],[],marker='s',color='.5',label='Procrustes');ax.scatter([],[],marker='o',color='.5',label='ZCA')
+ax.legend(frameon=False,loc='lower center',ncol=2,fontsize=7)
+fig.tight_layout();save(fig,'fig4','fig4_b')
 fig,ax=plt.subplots(figsize=(5,3.25))
 for j,p in enumerate(PM):
     ax.errorbar(j,p['mdiag_lga_oracle'],yerr=p['mdiag_lga_oracle_sd'],fmt='o',capsize=3,color=COLOR[p['donor']])
