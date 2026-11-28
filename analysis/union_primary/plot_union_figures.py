@@ -207,8 +207,10 @@ for j,(key,records) in enumerate(sorted(group.items())):
 labels=[]
 for key in sorted(group):
     d=key[0].replace('Donor','D')
-    idx=sorted(k[1] for k in group if k[0]==key[0]).index(key[1])
-    labels.append(f'{d} {("AB","BC","CD")[idx]}')
+    ids=sorted({part for group_key in group if group_key[0]==key[0]
+                for part in group_key[1].split('-')})
+    labels.append(d+' '+''.join('ABCDEFGHIJKLMNOPQRSTUVWXYZ'[ids.index(part)]
+                                 for part in key[1].split('-')))
 ax.set_yticks(range(len(group)),labels);ax.invert_yaxis()
 ax.scatter([],[],s=16,color='#6c757d',label='Shared encoder')
 ax.scatter([],[],s=16,color='#4c78a8',label='Separate encoders')
