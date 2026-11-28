@@ -1,6 +1,6 @@
 # Union-kNN primary analysis
 
-The revised manuscript uses a symmetric union of spatial 10-nearest-neighbor relationships for all graph-dependent primary analyses. For an unordered pair, either directed kNN relationship is sufficient to retain the edge. The original index-dependent graph is retained only for the matched graph-rule control in Table S11. Equal-distance kNN ties are resolved using stable spot identifiers in the permutation check.
+The revised manuscript uses a symmetric union of spatial 10-nearest-neighbor relationships for all graph-dependent primary analyses. For an unordered pair, either directed kNN relationship is sufficient to retain the edge. The index-dependent graph is retained only for the matched sensitivity control reported in the response to the editor. Equal-distance kNN ties are resolved using stable spot identifiers in the permutation check.
 
 ## Fixed inputs and executable analysis
 
@@ -30,7 +30,7 @@ The verified output archive is `union_primary_stage_d_out_20261128.tar.gz`, SHA-
 | Table 1 GraphSAGE baseline and Harmony | `results/union_primary/table1_graphsage/` | `analysis/union_primary/verified_stage/analysis/table1/table1_graphsage_replay.py` |
 | Tables S8–S9, independent GraphSAGE/PCA | `results/union_primary/independent_canonical/`, `independent_pairs/` | `scripts/run_independent_and_reanalyse.sh` |
 | Mouse, Table S6 | `results/union_primary/mouse/` | `analysis/union_primary/verified_stage/src/current/mouse_full_target_recheck.py` |
-| Table S11 | `results/paired_graph_control/`, `results/independent_graph_control/` | matched previous-graph versus union-kNN sensitivity batch |
+| Response to editor: graph-rule sensitivity | `results/paired_graph_control/`, `results/independent_graph_control/` | matched previous-graph versus union-kNN sensitivity batch |
 
 PCA covariance inputs for Fig. 5A and Table S3 precede graph construction. PCA, random projection, and VAE in Fig. 6, and STAligner, PASTE, and PCA comparison rows in Table 1 do not use this GraphSAGE graph implementation and keep their method-specific result files. Table S3 reports PCA covariance only; its earlier multi-HVG GraphSAGE LT column is outside the frozen Stage D batch and is not presented as a union-kNN result.
 
