@@ -95,7 +95,7 @@ fig,ax=plt.subplots(figsize=(5,4.1))
 for di,d in enumerate(('D1','D2','D3')):
     v=AUD['paired'][d]; y=2-di; c=ORANGE if d=='D2' else COLOR[d]
     lo=v['mdiag_rot']['mean'];hi=v['mdiag_orig']['mean']
-    ax.plot([-.25,hi],[y+.13,y+.13],color=c,lw=.85)
+    ax.plot([-.20,hi],[y+.13,y+.13],color=c,lw=.85)
     ax.plot([lo,0],[y-.13,y-.13],color=c,lw=.85)
     ax.scatter(lo,y-.13,s=17,color=c,zorder=4)
     ax.scatter(hi,y+.13,s=20,facecolor='white',edgecolor=c,linewidth=.85,zorder=4)
@@ -116,7 +116,7 @@ ax.annotate('High correspondence',xy=(.64,2.48),xytext=(.38,2.48),
             color='firebrick',fontsize=6,ha='center',va='bottom')
 ax.set_xlim(-.54,1);ax.set_ylim(-.45,2.65)
 ax.spines['left'].set_visible(False);ax.tick_params(axis='y',left=False)
-fig.subplots_adjust(left=.12,right=.95,bottom=.22,top=.81);save(fig,'fig2','fig2_c')
+fig.subplots_adjust(left=.12,right=.95,bottom=.20,top=.90);save(fig,'fig2','fig2_c')
 
 fig,ax=plt.subplots(figsize=(5,4.1))
 for j,p in enumerate(PM):
@@ -132,7 +132,7 @@ ax.spines['left'].set_visible(False);ax.tick_params(axis='y',left=False)
 for y,d in [(7,'D1'),(4,'D2'),(1,'D3')]:
     ax.text(-.07,y,d,transform=ax.get_yaxis_transform(),va='center',ha='left',
             fontsize=8,fontweight='bold')
-fig.subplots_adjust(left=.13,right=.94,bottom=.21,top=.80);save(fig,'fig2','fig2_d')
+fig.subplots_adjust(left=.13,right=.94,bottom=.20,top=.90);save(fig,'fig2','fig2_d')
 
 donor_plot(('lt_orig','lt_rot','lt_lga_auto_gt','lt_lga_oracle'),('Original','Rotated','LGA-Auto','LGA-Oracle'),('fig3','fig3_a'),'Label-transfer accuracy (LT)',(0,.82))
 fig,ax=plt.subplots(figsize=(5,3.8));x=np.arange(3)
