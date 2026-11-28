@@ -1,95 +1,37 @@
-# Analysis workflows
+# Reproducing the union-kNN analysis
 
-The repository contains the LGA implementation and selected archived scripts and results. The commands below distinguish checks of stored outputs from a new training run. See [Release completeness](RELEASE_BLOCKERS.md) before claiming an end-to-end reproduction from public data.
-
-## Numerical summaries and software tests
+The manuscript-matched graph-dependent entry points, frozen inputs, and output locations are listed in [Union primary release](UNION_PRIMARY_RELEASE.md). Recalculate the committed numerical summaries and run software tests with:
 
 ```bash
-python scripts/verify_aggregates.py
-python -m unittest discover -s tests -v
+python3 scripts/verify_aggregates.py
+python3 scripts/verify_table1.py
+python3 scripts/verify_figure6.py
+python3 -m unittest discover -s tests -v
 ```
 
-The aggregate check reads the saved numerical results, including the 54 independent-section records used for Supplementary Tables S8–S9.
+## Public data to H5AD
 
-## Reconstructing study inputs
+For DLPFC Donors 1 and 2, `repro/h5ad/dlpfc_d1d2/README.md` specifies the spatialLIBD SCE extraction, count/coordinate/annotation export, row and gene ordering, and the verified H5AD writer. Use `repro/h5ad/dlpfc_d1d2/code/public_sce_to_intermediates.R` and the downstream conversion script in that directory. The verified eight H5AD containers are listed by SHA-256 in `data/paper1_input_manifest.json`.
 
-The three rebuilt H5AD converters, source requirements, filtering/order rules and fieldwise verification reports live under `repro/h5ad/dlpfc_d1d2/`, `repro/h5ad/dlpfc_d3/` and `repro/h5ad/mouse_sagittal/`. Each has a README and SHA-256 manifest for files present in this repository. The D3 workflow uses four archive-derived **barcode-only** row-order templates in `data/ordered_barcodes/`, plus published source matrices, layer labels and position files linked from `repro/d3_provenance/README.md`; full per-spot label/coordinate tables are not copied into this repository. The mouse workflow reads the public 10x Visium spatial directories. The recovered D1/D2 R producer scripts and logs identify the extraction as a column-order-preserving subset of the 33,538 × 47,681 spot-level SCE, then RDS and genes-by-spots MTX/coords/labels. `repro/h5ad/dlpfc_d1d2/code/public_sce_to_intermediates.R` makes this extraction configurable for the archived Rdata or `spatialLIBD::fetch_data(type="sce")`; the rebuilt H5AD writer is downstream of it. The eight supplied H5AD binaries match archived input SHA-256. A fresh public-SCE end-to-end run has **not** yet been checked against the archived Rdata/inputs, so historical identity of that download is not claimed. The reconstructed D3 H5AD omits archived scVI/cell2location slots that were not used by the inspected LGA analysis.
+For Donor 3, `repro/h5ad/dlpfc_d3/README.md` specifies the public 10x matrices, LIBD labels, position files, filtering and H5AD writing. Four barcode-only manifests in `data/ordered_barcodes/` restore the input spot order used for the fitted embeddings. For the two mouse sagittal sections, use `repro/h5ad/mouse_sagittal/README.md` and its 10x Visium converter. The conversion reports compare counts, coordinates, annotations, gene order, and spot order where applicable.
 
-## Supplementary Figure S1B group-count analysis
+## Figure S1B and Table S7
 
-The nine original Donor 1 embeddings were recovered and numerically replayed on the archival server, but the NPZ binaries are not included in this public commit. To generate a new nine-file set from reconstructed D1 H5AD inputs, use the original hash-checked source through a path-configuring launcher (three pairs × seeds 42/123/456, 500 training epochs, ten rotations):
+`analysis/union_primary/RUN_STAGE_D_UNION.sh` trains the paired union-kNN models and exports nine Donor 1 NPZ files for Fig. S1B and nine Donor 2 NPZ files, of which three are used for Table S7. Run `analysis/union_primary/verified_stage/scripts/recompute_s1b_numeric.py` on the nine Donor 1 archives. Run `analysis/union_primary/recompute_s7_from_latents.py` on the six D1/D2 archives for the two representative pairs. Verify the NPZ SHA-256 against the output archive's manifest before loading them. The numerical summaries are committed in `results/union_primary/`.
 
-```bash
-python scripts/export_s1b_latents.py --data-dir /path/to/dlpfc --output-dir outputs/s1b
-python scripts/recompute_s1b_numeric.py outputs/s1b/latent outputs/s1b/donor1_unified.json
-```
+## Figure 6 and Table 1
 
-The launcher checks the three original source hashes against `results/s1b/code_versions.json` and changes only absolute paths in temporary copies. `--prepare-only` validates this transform without training. New training may produce different NPZ bytes and numerical summaries. If the archived nine NPZ files are separately available from the study authors, verify their SHA-256 manifest before loading and then reproduce the archived numerical analysis:
+Figure 6 PCA and random-projection results use `scripts/run_figure6.py --method pca-rp`; VAE uses `--method vae`. GCN-AE uses `--method gcn-ae`, which dispatches to the union-kNN data module and GCN-v2 entry point. All three methods require `--data-dir` containing D3 `dlpfc_<section>.h5ad` files and `--output-dir` for the results. Their method-specific result JSON files are in `results/figure6/` and `results/union_primary/figure6/`.
 
-```bash
-python scripts/verify_s1b_archive.py /path/to/verified/nine_npz
-python scripts/recompute_s1b_numeric.py /path/to/verified/nine_npz results/s1b/donor1_unified.json
-```
+Table 1 STAligner, PASTE, Harmony-PCA, and Oracle-PCA scripts and JSON records remain in `src/historical/table1/` and `results/table1/`. The union-kNN GraphSAGE LGA rows come from `analysis/union_primary/verified_stage/src/archive_original/unified_experiment.py`, with three donor JSON files under `results/union_primary/paired/`. The GraphSAGE baseline and Harmony row entry point is `analysis/union_primary/verified_stage/analysis/table1/table1_graphsage_replay.py`; its 15 pair–seed records and configuration manifest are under `results/union_primary/table1_graphsage/`. `scripts/verify_table1.py` independently checks the displayed cells against those records.
 
-The server's archived Python 3.10.12 / NumPy 2.2.6 / scikit-learn 1.7.2 environment reproduced all 45 numerical records exactly. In a separate local environment with NumPy 2.3.5 / scikit-learn 1.8.0, the same inputs and code gave different values; exact numerical replay is therefore qualified by the verified environment. The NPZ files contain object arrays, so load only copies with matching hashes.
-
-## Figure 6
-
-The hash-matched archived data module is now supplied at `src/historical/figure6/data.py` (SHA-256 `e83d717d0679f378fb8db0aaf453efd6c70fb339d783e1140e8d5a2f38651c43`). Its companion entry points are `cross_method_lga.py` (PCA and random projection), `cross_method_gcn_v2.py` (actual GCN-AE) and `vae_lga.py` (VAE). Their retained outputs are `results/figure6/{cross_method_lga_results,cross_method_gcn_results,vae_lga_results}.json`. With the four archived D3 H5AD inputs, run each historical script through a path-configuring launcher, which preserves the original source files:
-
-```bash
-python scripts/run_figure6.py --data-dir /path/to/dlpfc --output-dir outputs/figure6 --method pca-rp
-python scripts/run_figure6.py --data-dir /path/to/dlpfc --output-dir outputs/figure6 --method gcn-ae
-python scripts/run_figure6.py --data-dir /path/to/dlpfc --output-dir outputs/figure6 --method vae
-```
-
-The archived server scripts use hardcoded paths, so the launcher copies the selected script and `data.py` to a temporary directory and changes only these paths. `--prepare-only` checks the transform without running the models. Recompute the displayed means and sample standard deviations from the saved aggregates without retraining:
-
-```bash
-python scripts/verify_figure6.py
-```
-
-The GCN-v2 script expects `build_spatial_weighted_graph(..., use_spearman=True)` to return five values; the archived `data.py` supplies this interface. The original per-seed GCN-v2 intermediate records were not retained, so the saved JSON supports aggregate validation only. The GCN-AE records embedded in the older `cross_method_lga_results.json` were produced by an MLP and are not the GCN-AE values displayed in Figure 6. A newly run model may differ numerically across environments.
-
-## Table 1
-
-The archived method-specific scripts are under `src/historical/table1/`; retained JSONs are under `results/table1/`. The STAligner nine-pair results and the PASTE α=0.1 run are distinct entry points. The LGA-Oracle PCA D1 cell is the three-pair mean, whereas D2 and D3 use one representative pair each. `results/table1/gslga_original/` now contains the recovered original paired GraphSAGE summaries: nine pair–seed records per donor, ten rotations each. The recovered `unified_experiment.py` exactly matches `src/archive_original/unified_experiment.py`; its archived run log was audited separately and the summary check is retained. The means are Auto-GS 0.443667/0.551033/0.409233 and Oracle-GS 0.509100/0.619867/0.547544 for D1/D2/D3. The separate Donor 1 S1B latent export is another batch and averages 0.446022. `results/table1/gs_replay/` includes the **new**, fixed-population, three-rotation GraphSAGE baseline/Harmony protocol, 15 record JSONs and a summary. Its revised Baseline-GS D1 value is 0.1374235619 (displayed 0.137); the former 0.188 result has no retained original per-record output and is not claimed to be an arithmetic error. These row-specific methods have different input populations and rotation counts; do not combine their JSON files into a common mean.
-
-```bash
-python scripts/verify_table1.py
-```
-
-This checks all 22 displayed numerical cells with their retained method-specific records. It does not train a model.
-
-## Independently fitted sections
-
-Prepare the twelve local DLPFC files as `dlpfc_<section>.h5ad`, then run:
+## Independent sections and graph-rule sensitivity
 
 ```bash
 DATA_DIR=/path/to/dlpfc OUT="$PWD/outputs/independent" \
   bash scripts/run_independent_and_reanalyse.sh
 ```
 
-This workflow fits section-specific GraphSAGE and PCA representations and evaluates their cross-section label transfer. The pair-by-seed records for this workflow are provided in `results/verified/CANONICAL_ALL_54.csv`.
+The new independently fitted GraphSAGE and PCA output records are under `results/union_primary/independent_pairs/` and `independent_canonical/`. This runs the union-kNN GraphSAGE builder and recomputes minimum-change completion. Conditional ZCA at tau 0.1 is a comparison arm; centered Procrustes-only is the recommended independent-section setting.
 
-## Other analysis entry points
-
-The graph-rule sensitivity controls, including fixed-neighbor and stable-ID
-distance-tie permutation tests, are documented at
-`results/independent_graph_control/README.md` and
-`results/paired_graph_control/README.md`. The independent and paired training
-comparisons are separate protocols; the earlier incorrect union-weight run is
-excluded.
-
-The paired controlled-perturbation entry point reads `dlpfc_<section>.h5ad` input files and writes donor JSON summaries:
-
-```bash
-DATA_DIR=/path/to/dlpfc OUT_DIR="$PWD/outputs/paired" \
-  python src/historical/unified_experiment_historical.py
-```
-
-The historical-named script imports its bundled later fixed-mask `run_rotation_historical.py`; this is **not** the hash-matched original paired code in `src/archive_original/`. The original source used a prediction-dependent scoring population. Do not cite a result from one scorer as a numerical replay of the other. See [Evaluation protocols](PROTOCOL_BOUNDARIES.md).
-
-- `src/current/mouse_full_target_recheck.py` evaluates mouse full-target spatial pseudo-group transfer using local inputs.
-
-See [Evaluation protocols](PROTOCOL_BOUNDARIES.md) for the training, correspondence and scoring settings used by each analysis.
+`results/paired_graph_control/` and `results/independent_graph_control/` contain the matched prior-graph versus union-kNN sensitivity analysis. Stable-ID nearest-neighbor tie handling and spot-order permutation checks are documented there. Table S10 in the supplement gives each experiment's correspondence, whitening, orthogonal completion, transfer direction, and scoring population.

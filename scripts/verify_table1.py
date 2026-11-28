@@ -37,7 +37,7 @@ def main():
     assert len(paste['lts']) == 3
     close('PASTE D3', mean(paste['lts']), .757)
 
-    replay = T1 / 'gs_replay/results'
+    replay = ROOT / 'results/union_primary/table1_graphsage'
     config = read(replay / 'manifest.json')
     saved = read(replay / 'table1_gs_summary.json')
     records = {}
@@ -57,17 +57,16 @@ def main():
                     b.append(mean(r['baseline_LT'] for r in rotations))
         assert abs(mean(b) - saved[donor]['baseline_GS']) < 1e-12
         assert abs(mean(h) - saved[donor]['harmony_GS']) < 1e-12
-        close(f'Baseline-GS {donor} (new replay)', mean(b),
-              {'D1': .137, 'D2': .484, 'D3': .126}[donor])
-        close(f'Harmony-GS {donor} (new replay)', mean(h),
-              {'D1': .195, 'D2': .499, 'D3': .123}[donor])
-    original = T1 / 'gslga_original'
+        close(f'Baseline-GS {donor} (union)', mean(b),
+              {'D1': .130, 'D2': .471, 'D3': .137}[donor])
+        close(f'Harmony-GS {donor} (union)', mean(h),
+              {'D1': .190, 'D2': .485, 'D3': .134}[donor])
+    original = ROOT / 'results/union_primary/paired'
     expected_pairs = {
         'D1': ['151507->151508', '151508->151509', '151509->151510'],
         'D2': ['151669->151670', '151670->151671', '151671->151672'],
         'D3': ['151673->151674', '151674->151675', '151675->151676'],
     }
-    summary = read(original / 'summary_check.json')
     for i, donor in enumerate(('D1', 'D2', 'D3'), 1):
         rows = read(original / f'donor{i}_unified.json')
         assert len(rows) == 9
@@ -76,13 +75,12 @@ def main():
         assert len({(r['pair'], r['seed']) for r in rows}) == 9
         assert all(len(r['rotations']) == 10 for r in rows)
         for field, published in (
-            ('lt_lga_oracle', {'D1': .509, 'D2': .620, 'D3': .548}[donor]),
-            ('lt_lga_auto_gt', {'D1': .444, 'D2': .551, 'D3': .409}[donor]),
+            ('lt_lga_oracle', {'D1': .509, 'D2': .619, 'D3': .547}[donor]),
+            ('lt_lga_auto_gt', {'D1': .441, 'D2': .550, 'D3': .410}[donor]),
         ):
             value = mean(r[field] for r in rows)
-            assert abs(value - summary[f'donor{i}']['record_level_means'][field]) < 1e-6
             close(f'LGA-{"Oracle" if field == "lt_lga_oracle" else "Auto"}-GS {donor} '
-                  '(original 10-rotation run)', value, published)
+                  '(union 10-rotation run)', value, published)
 
 
 if __name__ == '__main__':

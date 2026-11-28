@@ -1,0 +1,21 @@
+{
+  "src/archive_original/run_rotation.py": "8626503becf68771255ef966b532b97eafe60dcba538d836c2281d97528cf5ff",
+  "src/archive_original/unified_experiment.py": "e992b7e3f770fe84d87b5be39a843550e68ab0fa7adea297bd5e5b8c15aca785",
+  "src/archive_original/unified_experiment_d1_latent.py": "dee6565b160d2046faceaa775eaae3e7d6b089bb898dd34ed5b056abb39887f9",
+  "src/historical/run_rotation_historical.py": "d0021047036d77881e677d07b09ff3583fb521b66e15afe76b966b47921e3499",
+  "src/historical/natural_mismatch_historical.py": "54580677d6d9d5ba4ef4846d1572af195f64ae25f6da14f9ae0c9394e59fba25",
+  "src/historical/encoder_sharing_historical.py": "594c396eee5236ecb5d9b1349662048a279ed163e58a57ef49d282e82f42cb21",
+  "src/historical/figure6/data.py": "e83d717d0679f378fb8db0aaf453efd6c70fb339d783e1140e8d5a2f38651c43",
+  "src/historical/figure6/cross_method_gcn_v2.py": "d151b84575ced73feae2411c1f5dce538f77c10fa29013cb4d6f181102aacac5",
+  "src/current/paper1_independent_jsonfixed.py": "5e986f4c4cff45f2edeb61cd5feabde377d1e3455150e4988edae89d66b1b513",
+  "src/current/summarize_independent.py": "fe038ffee2b794d274cbf6ae31d9b336c33f12fe7b1f0e234e54cee81b6810f5",
+  "src/current/recompute_canonical.py": "885a1f6f309020989532f1d0736f53072050bf137e759e7db0dd27ea2ba2a856",
+  "src/current/verify_canonical_math.py": "bd5cbff816e47d0b37521ca645e8494699bedac46b6c046c99a93a1990eb0736",
+  "src/current/mouse_full_target_recheck.py": "8bcdc3dba675affac3b08a0e032c9e9032a53a07d3b988cb3f66b8fef82a2feb",
+  "analysis/table1/table1_graphsage_replay.py": "6045b9600e53d947ca973ef289067a2f0491ae583f726e177b39f80275b9fe37",
+  "scripts/run_figure6.py": "4b968e18d8fcaa6784853778f867219cf60b4fc857715c89cb3b96ed6687a312",
+  "scripts/recompute_s1b_numeric.py": "fb15a69d65cd7175536477541f5c80f91003232425fc3efbadba72f447b065a3",
+  "scripts/run_full_9pairs_3seeds.sh": "6534ef616e66126841d20320d1dee934e000b041221514cfdd30ebe993e83ceb",
+  "data/paper1_input_manifest.json": "32cb44235fe6a6786948a7fa9d2619910b4388aadf94e2991281eeaf20f217e1",
+  "results/paired_graph_control/archived/code_versions.json": "35b7b1cf4021ee563050eb2ca24351a0b253d85815725270537c6ddb934bc205"
+}

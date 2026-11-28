@@ -1,0 +1,10 @@
+{
+  "n_records": 54,
+  "rank_distribution": {
+    "6": 54
+  },
+  "max_abs_procrustes_obj_gap": 1.5621360593964795e-09,
+  "max_orthogonality_error": 8.239400094537853e-15,
+  "max_minimum_change_violation": 0.0,
+  "minimum_Q_singular_value": 0.0012067275622916038
+}

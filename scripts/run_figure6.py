@@ -78,4 +78,9 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if '--method' in sys.argv and sys.argv[sys.argv.index('--method') + 1] == 'gcn-ae':
+        union_launcher = (Path(__file__).resolve().parents[1] /
+                          'analysis/union_primary/verified_stage/scripts/run_figure6.py')
+        subprocess.run([sys.executable, str(union_launcher), *sys.argv[1:]], check=True)
+    else:
+        main()

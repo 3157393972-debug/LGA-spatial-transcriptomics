@@ -1,0 +1,36 @@
+{
+  "script_sha256": "dee6565b160d2046faceaa775eaae3e7d6b089bb898dd34ed5b056abb39887f9",
+  "base_unified_sha256": "7017f877d230560364c73b81ff9c9c19b8f15742eb101829c3abb60e59df7c99",
+  "run_rotation_sha256": "44bab7187813d2dcbca5ca0b1bce62222cb3aa939f309c7cb05f807d8ea0079c",
+  "config": {
+    "n_communities": 7,
+    "input_dim": 50,
+    "hidden_dim": 64,
+    "output_dim": 32,
+    "temperature": 0.18,
+    "n_hvg": 2000,
+    "n_pca": 50,
+    "spatial_k": 10,
+    "mnn_k": 10,
+    "mnn_top_pct": 0.05,
+    "lambda_anchor": 5.0,
+    "lambda_domain": 0.3,
+    "lambda_community": 0.3,
+    "lambda_laplacian": 0.01,
+    "lambda_entropy": 0.03,
+    "lambda_balance": 0.0,
+    "lambda_cst_entropy": 0.01,
+    "lambda_mu_align": 0.2,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "n_epochs": 500,
+    "grad_clip": 1.0,
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "n_rotations": 10
+  },
+  "device": "cuda"
+}

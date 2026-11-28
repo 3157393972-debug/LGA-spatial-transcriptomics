@@ -1,0 +1,232 @@
+{
+  "protocol": "strictly_independent_no_MNN_no_cross_slice_objective_v1",
+  "graph_rule": "symmetrized_union_knn",
+  "model": "graphsage",
+  "source": "151673",
+  "target": "151674",
+  "seed": 42,
+  "section_initialization_seeds": {
+    "151673": 622748,
+    "151674": 98637
+  },
+  "epochs": 500,
+  "preprocessing": "independent_HVG_and_independent_PCA_by_section",
+  "cross_section_training": false,
+  "ground_truth_use": "label_categories_for_metrics_and_Oracle; archived_D3_input_cohort_selected_by_annotation_availability",
+  "recommended_independent_case": "Auto_procrustes_only",
+  "versions": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "torch": "2.5.1+cu124"
+  },
+  "within_section_probe": {
+    "151673": {
+      "probe_accuracy": 0.8755186721991701,
+      "n_labelled": 3611,
+      "class_counts": {
+        "L1": 273,
+        "L2": 253,
+        "L3": 989,
+        "L4": 218,
+        "L5": 673,
+        "L6": 692,
+        "WM": 513
+      }
+    },
+    "151674": {
+      "probe_accuracy": 0.8762035763411279,
+      "n_labelled": 3635,
+      "class_counts": {
+        "L1": 380,
+        "L2": 224,
+        "L3": 924,
+        "L4": 247,
+        "L5": 621,
+        "L6": 614,
+        "WM": 625
+      }
+    }
+  },
+  "scores": {
+    "baseline": {
+      "LT": 0.10866574965612105,
+      "balanced_accuracy": 0.08266040979881728,
+      "per_layer_recall": {
+        "L1": 0.005263157894736842,
+        "L2": 0.06696428571428571,
+        "L3": 0.2196969696969697,
+        "L4": 0.008097165991902834,
+        "L5": 0.27697262479871176,
+        "L6": 0.0016286644951140066,
+        "WM": 0.0
+      },
+      "n_evaluable": 3635,
+      "target_label_fraction": 1.0
+    },
+    "Auto_conditional": {
+      "metrics": {
+        "LT": 0.3771664374140303,
+        "balanced_accuracy": 0.3216011485311134,
+        "per_layer_recall": {
+          "L1": 0.15,
+          "L2": 0.24107142857142858,
+          "L3": 0.46320346320346323,
+          "L4": 0.0931174089068826,
+          "L5": 0.2753623188405797,
+          "L6": 0.43485342019543977,
+          "WM": 0.5936
+        },
+        "n_evaluable": 3635,
+        "target_label_fraction": 1.0
+      },
+      "diagnostics": {
+        "covariance_distance": 1.1771159758422551,
+        "whitened": true,
+        "common_groups": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "rank": 6,
+        "free_dim": 26,
+        "completion": "svd_default"
+      }
+    },
+    "Auto_procrustes_only": {
+      "metrics": {
+        "LT": 0.4390646492434663,
+        "balanced_accuracy": 0.351086994591376,
+        "per_layer_recall": {
+          "L1": 0.007894736842105263,
+          "L2": 0.05803571428571429,
+          "L3": 0.5335497835497836,
+          "L4": 0.17408906882591094,
+          "L5": 0.5636070853462157,
+          "L6": 0.5700325732899023,
+          "WM": 0.5504
+        },
+        "n_evaluable": 3635,
+        "target_label_fraction": 1.0
+      },
+      "diagnostics": {
+        "covariance_distance": 1.1771159758422551,
+        "whitened": false,
+        "common_groups": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "rank": 6,
+        "free_dim": 26,
+        "completion": "svd_default"
+      }
+    },
+    "Auto_always_ZCA": {
+      "metrics": {
+        "LT": 0.3771664374140303,
+        "balanced_accuracy": 0.3216011485311134,
+        "per_layer_recall": {
+          "L1": 0.15,
+          "L2": 0.24107142857142858,
+          "L3": 0.46320346320346323,
+          "L4": 0.0931174089068826,
+          "L5": 0.2753623188405797,
+          "L6": 0.43485342019543977,
+          "WM": 0.5936
+        },
+        "n_evaluable": 3635,
+        "target_label_fraction": 1.0
+      },
+      "diagnostics": {
+        "covariance_distance": 1.1771159758422551,
+        "whitened": true,
+        "common_groups": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "rank": 6,
+        "free_dim": 26,
+        "completion": "svd_default"
+      }
+    },
+    "Oracle_conditional": {
+      "metrics": {
+        "LT": 0.61292984869326,
+        "balanced_accuracy": 0.5623261930287913,
+        "per_layer_recall": {
+          "L1": 0.6947368421052632,
+          "L2": 0.4330357142857143,
+          "L3": 0.6558441558441559,
+          "L4": 0.19838056680161945,
+          "L5": 0.6328502415458938,
+          "L6": 0.6270358306188925,
+          "WM": 0.6944
+        },
+        "n_evaluable": 3635,
+        "target_label_fraction": 1.0
+      },
+      "diagnostics": {
+        "covariance_distance": 1.1771159758422551,
+        "whitened": true,
+        "common_groups": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "rank": 6,
+        "free_dim": 26,
+        "completion": "svd_default"
+      }
+    },
+    "spatial_prior": {
+      "K": 7,
+      "axis": [
+        -0.6962209029654526,
+        0.7178275936953021
+      ],
+      "pooled_depth_quantile_edges": [
+        0.2180034632527149,
+        0.32419107421271776,
+        0.4126956080465719,
+        0.49745335805844265,
+        0.5937130712684411,
+        0.7189566587931553
+      ],
+      "source_group_counts": [
+        499,
+        502,
+        519,
+        516,
+        521,
+        522,
+        532
+      ],
+      "target_group_counts": [
+        536,
+        533,
+        516,
+        519,
+        514,
+        513,
+        504
+      ]
+    }
+  }
+}

@@ -1,6 +1,8 @@
 # LGA: Latent Geometry Adjustment for Spatial Transcriptomics
 
-**Latent Geometry Adjustment (LGA)** harmonizes pre-computed representations across spatial transcriptomics sections. For independently fitted representations, the recommended starting point is centered embeddings with minimum-change orthogonal Procrustes alignment. The conditional-ZCA branch at tau 0.1 remains available to reproduce the archived exploratory comparison; the original paired-training experiments used full ZCA.
+**Latent Geometry Adjustment (LGA)** harmonizes pre-computed representations across spatial transcriptomics sections. The revised primary spatial graph is symmetric union-kNN. For independently fitted representations, the recommended starting point is centered embeddings with minimum-change orthogonal Procrustes alignment. The conditional-ZCA branch at tau 0.1 is a comparison arm; paired-training experiments use full ZCA.
+
+The manuscript-matched union-kNN code and numerical records are in [Union primary release](docs/UNION_PRIMARY_RELEASE.md). The earlier index-dependent graph implementations are retained separately for the matched sensitivity analysis.
 
 ## Method
 
@@ -16,7 +18,7 @@ The source and target embeddings must have the same latent dimension, with one g
 ```bash
 git clone https://github.com/3157393972-debug/LGA-spatial-transcriptomics.git
 cd LGA-spatial-transcriptomics
-git checkout reviewer-revision-20261125
+git checkout union-primary-20261128
 conda env create -f environment.yml
 conda activate lga-bib-paper1
 ```
@@ -35,7 +37,7 @@ Run the example on simulated section embeddings:
 python examples/basic_usage.py
 ```
 
-The example constructs ordered spatial groups, applies the recommended Procrustes-only configuration and prints alignment diagnostics. Completion and whitening choices used in the archived experiments are described in the [protocol guide](docs/PROTOCOL_BOUNDARIES.md).
+The example constructs ordered spatial groups, applies the recommended Procrustes-only configuration and prints alignment diagnostics. Experiment-specific completion and whitening choices are described in the [protocol guide](docs/PROTOCOL_BOUNDARIES.md).
 
 ## Numerical results and analysis
 
@@ -55,7 +57,7 @@ DATA_DIR=/path/to/dlpfc OUT="$PWD/outputs/independent" \
 
 Input identifiers, analysis entry points and the distinct evaluation protocols are described in [Reproducing results](docs/REPRODUCING_RESULTS.md) and [Protocol guide](docs/PROTOCOL_BOUNDARIES.md).
 
-The reviewer-scope revision includes the recovered D1/D2 upstream producer scripts and original GraphSAGE–LGA Table 1 donor summaries, H5AD reconstruction procedures and verification reports, Figure 6 entry points, corrected independent and paired graph-rule controls, and the 15 new Table 1 GraphSAGE/Harmony records. [Release completeness](docs/RELEASE_BLOCKERS.md) distinguishes recovered source from reconstructed conversions and remaining end-to-end checks.
+This release includes the union-kNN primary training code and results, public-data-to-H5AD procedures, the nine-input Figure S1B export, Figure 6 and Table 1 entry points, and the matched graph-rule controls. [Union primary release](docs/UNION_PRIMARY_RELEASE.md) maps the main figures and tables to their records.
 
 ## Data
 

@@ -1,0 +1,86 @@
+{
+  "graph_rule": "symmetrized_union_knn",
+  "k": 10,
+  "files": {
+    "src/archive_original/run_rotation.py": {
+      "source_sha256": "8626503becf68771255ef966b532b97eafe60dcba538d836c2281d97528cf5ff",
+      "staged_sha256": "44bab7187813d2dcbca5ca0b1bce62222cb3aa939f309c7cb05f807d8ea0079c"
+    },
+    "src/archive_original/unified_experiment.py": {
+      "source_sha256": "e992b7e3f770fe84d87b5be39a843550e68ab0fa7adea297bd5e5b8c15aca785",
+      "staged_sha256": "7017f877d230560364c73b81ff9c9c19b8f15742eb101829c3abb60e59df7c99"
+    },
+    "src/archive_original/unified_experiment_d1_latent.py": {
+      "source_sha256": "dee6565b160d2046faceaa775eaae3e7d6b089bb898dd34ed5b056abb39887f9",
+      "staged_sha256": "9e0c85aa221c2e5b39cd25d1c421a61d54f3961ad1f634f94c368ee11425b23b"
+    },
+    "src/historical/run_rotation_historical.py": {
+      "source_sha256": "d0021047036d77881e677d07b09ff3583fb521b66e15afe76b966b47921e3499",
+      "staged_sha256": "f8e48460a3bc0707ea5f9ab09f139118f33ccc0349c74eb8adf46dffbd12a01e"
+    },
+    "src/historical/natural_mismatch_historical.py": {
+      "source_sha256": "54580677d6d9d5ba4ef4846d1572af195f64ae25f6da14f9ae0c9394e59fba25",
+      "staged_sha256": "8d8668b34df390272f1c0500406d913ed53d077d841a993c7a91b6b33eeb17c8"
+    },
+    "src/historical/encoder_sharing_historical.py": {
+      "source_sha256": "594c396eee5236ecb5d9b1349662048a279ed163e58a57ef49d282e82f42cb21",
+      "staged_sha256": "ca7b8cad74d414c1270244b6fbb07e265ea8e86df9de9c3d0d311ab0fc7309f9"
+    },
+    "src/historical/figure6/data.py": {
+      "source_sha256": "e83d717d0679f378fb8db0aaf453efd6c70fb339d783e1140e8d5a2f38651c43",
+      "staged_sha256": "6d5b77816e2395e2d4aa49593fd07f791204d0b0ac4a8fa32de57e6ff6ef96c4"
+    },
+    "src/historical/figure6/cross_method_gcn_v2.py": {
+      "source_sha256": "d151b84575ced73feae2411c1f5dce538f77c10fa29013cb4d6f181102aacac5",
+      "staged_sha256": "d151b84575ced73feae2411c1f5dce538f77c10fa29013cb4d6f181102aacac5"
+    },
+    "src/current/paper1_independent_jsonfixed.py": {
+      "source_sha256": "5e986f4c4cff45f2edeb61cd5feabde377d1e3455150e4988edae89d66b1b513",
+      "staged_sha256": "29f52f4359009fa03be58f1f1adcb7e7110291f660db6621e27b5bd951ee5512"
+    },
+    "src/current/summarize_independent.py": {
+      "source_sha256": "fe038ffee2b794d274cbf6ae31d9b336c33f12fe7b1f0e234e54cee81b6810f5",
+      "staged_sha256": "fe038ffee2b794d274cbf6ae31d9b336c33f12fe7b1f0e234e54cee81b6810f5"
+    },
+    "src/current/recompute_canonical.py": {
+      "source_sha256": "885a1f6f309020989532f1d0736f53072050bf137e759e7db0dd27ea2ba2a856",
+      "staged_sha256": "885a1f6f309020989532f1d0736f53072050bf137e759e7db0dd27ea2ba2a856"
+    },
+    "src/current/verify_canonical_math.py": {
+      "source_sha256": "bd5cbff816e47d0b37521ca645e8494699bedac46b6c046c99a93a1990eb0736",
+      "staged_sha256": "bd5cbff816e47d0b37521ca645e8494699bedac46b6c046c99a93a1990eb0736"
+    },
+    "src/current/mouse_full_target_recheck.py": {
+      "source_sha256": "8bcdc3dba675affac3b08a0e032c9e9032a53a07d3b988cb3f66b8fef82a2feb",
+      "staged_sha256": "8bcdc3dba675affac3b08a0e032c9e9032a53a07d3b988cb3f66b8fef82a2feb"
+    },
+    "analysis/table1/table1_graphsage_replay.py": {
+      "source_sha256": "6045b9600e53d947ca973ef289067a2f0491ae583f726e177b39f80275b9fe37",
+      "staged_sha256": "6045b9600e53d947ca973ef289067a2f0491ae583f726e177b39f80275b9fe37"
+    },
+    "scripts/run_figure6.py": {
+      "source_sha256": "4b968e18d8fcaa6784853778f867219cf60b4fc857715c89cb3b96ed6687a312",
+      "staged_sha256": "c0f4558b8e2fc6c5b8225ce56d129141ac930c055702d8810de97354d8dd843d"
+    },
+    "scripts/recompute_s1b_numeric.py": {
+      "source_sha256": "fb15a69d65cd7175536477541f5c80f91003232425fc3efbadba72f447b065a3",
+      "staged_sha256": "fb15a69d65cd7175536477541f5c80f91003232425fc3efbadba72f447b065a3"
+    },
+    "scripts/run_full_9pairs_3seeds.sh": {
+      "source_sha256": "6534ef616e66126841d20320d1dee934e000b041221514cfdd30ebe993e83ceb",
+      "staged_sha256": "6534ef616e66126841d20320d1dee934e000b041221514cfdd30ebe993e83ceb"
+    },
+    "data/paper1_input_manifest.json": {
+      "source_sha256": "32cb44235fe6a6786948a7fa9d2619910b4388aadf94e2991281eeaf20f217e1",
+      "staged_sha256": "32cb44235fe6a6786948a7fa9d2619910b4388aadf94e2991281eeaf20f217e1"
+    },
+    "results/paired_graph_control/archived/code_versions.json": {
+      "source_sha256": "35b7b1cf4021ee563050eb2ca24351a0b253d85815725270537c6ddb934bc205",
+      "staged_sha256": "35b7b1cf4021ee563050eb2ca24351a0b253d85815725270537c6ddb934bc205"
+    },
+    "src/archive_original/unified_experiment_d2_latent.py": {
+      "derived_from": "src/archive_original/unified_experiment_d1_latent.py",
+      "staged_sha256": "182f81b6a99e89377595039f0515e03f9d21ca1ca5476ced157d191c564c8f9f"
+    }
+  }
+}
