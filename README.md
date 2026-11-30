@@ -1,8 +1,8 @@
 # LGA: Latent Geometry Adjustment for Spatial Transcriptomics
 
-**Latent Geometry Adjustment (LGA)** harmonizes pre-computed representations across spatial transcriptomics sections. The revised primary spatial graph is symmetric union-kNN. For independently fitted representations, the recommended starting point is centered embeddings with minimum-change orthogonal Procrustes alignment. The conditional-ZCA branch at tau 0.1 is a comparison arm; paired-training experiments use full ZCA.
+**Latent Geometry Adjustment (LGA)** harmonizes pre-computed representations across spatial transcriptomics sections. The primary spatial graph is symmetric union-kNN. The default alignment centers the section embeddings and applies structure-guided orthogonal Procrustes. The paired-training numerical SVD and independently fitted minimum-change orthogonal completions are specified in the protocol guide. Covariance whitening is an ablation, not an automatically selected step.
 
-The manuscript-matched union-kNN code and numerical records are in [Union primary release](docs/UNION_PRIMARY_RELEASE.md). The earlier index-dependent graph implementations are retained separately for the matched sensitivity analysis.
+The manuscript-matched union-kNN training code and numerical records are mapped in [Procrustes default release](docs/PROCRUSTES_DEFAULT_RELEASE.md). The index-dependent graph implementations are retained separately for the matched sensitivity analysis.
 
 ## Method
 
@@ -18,14 +18,13 @@ The source and target embeddings must have the same latent dimension, with one g
 ```bash
 git clone https://github.com/3157393972-debug/LGA-spatial-transcriptomics.git
 cd LGA-spatial-transcriptomics
-git checkout union-primary-20261128
+git checkout proc-default-20261130
 conda env create -f environment.yml
 conda activate lga-bib-paper1
 ```
 
-For an exact manuscript-matched checkout, use the full commit SHA cited in the
-paper in place of the branch name. The repository's default branch contains an
-earlier version.
+For the manuscript-matched version, use the fixed full commit SHA cited in the paper
+in place of the branch name. The repository's default branch contains an earlier version.
 
 Dependencies and platform setup are described in [Environment](docs/ENVIRONMENT.md).
 
@@ -57,7 +56,7 @@ DATA_DIR=/path/to/dlpfc OUT="$PWD/outputs/independent" \
 
 Input identifiers, analysis entry points and the distinct evaluation protocols are described in [Reproducing results](docs/REPRODUCING_RESULTS.md) and [Protocol guide](docs/PROTOCOL_BOUNDARIES.md).
 
-This release includes the union-kNN primary training code and results, public-data-to-H5AD procedures, the nine-input Figure S1B export, Figure 6 and Table 1 entry points, and the matched graph-rule controls. [Union primary release](docs/UNION_PRIMARY_RELEASE.md) maps the main figures and tables to their records.
+This release includes union-kNN training, the matched centered-Procrustes reanalysis, public-data-to-H5AD procedures, the nine-input Figure S1B export, Figure 6 and Table 1 entry points, and matched graph-rule controls. [Procrustes default release](docs/PROCRUSTES_DEFAULT_RELEASE.md) maps the main figures and tables to their records.
 
 ## Data
 

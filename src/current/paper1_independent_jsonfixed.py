@@ -61,15 +61,16 @@ def load_slice(h5ad_path,hvg=2000,n_pca=50):
     return out
 
 def sparse_historical_spatial_graph(coords,features,k=10,rank_block=500):
-    """Replicates historical graph edge rule without forming dense NxN matrices.
+    """Construct an undirected union-kNN graph without a dense NxN matrix.
 
-    A is the symmetric matrix 0.5*(directed_weighted + transpose), where
-    expression cosine is *Spearman* for directed edges with row<col only.
-    This unusual triangular rule is inherited for a controlled comparison.
+    Either directed spatial neighbor relation admits the unordered pair;
+    expression similarity is computed once per pair, then weighted and
+    symmetrized using the original spatial kernel.
     """
     D=kneighbors_graph(coords,n_neighbors=k,mode='distance',include_self=False).tocsr()
-    upper=sp.triu(D,k=1).tocoo()
-    r=upper.row.astype(int);c=upper.col.astype(int);dist=upper.data
+    upper=sp.triu((D>0).astype(np.int8)+(D.T>0).astype(np.int8),k=1).tocoo()
+    r=upper.row.astype(int);c=upper.col.astype(int)
+    dist=np.asarray(D[r,c]).ravel()
     positive=D.data[D.data>0]
     sigma=float(np.median(positive)) if len(positive) else 1.0
     sigma=max(sigma,1e-9)
@@ -87,7 +88,7 @@ def sparse_historical_spatial_graph(coords,features,k=10,rank_block=500):
         cor=np.divide(numerator,denom,out=np.zeros_like(numerator),where=denom>0)
         sim[first:last]=np.clip(cor,-1,1)*0.5+0.5
     # For rows i<j: include i->j plus optional j->i if directed.
-    a=.5*sim*(np.exp(-dist**2/(2*sigma**2)) + np.where(reverse>0,np.exp(-reverse**2/(2*sigma**2)),0.0))
+    a=.5*sim*(np.where(dist>0,np.exp(-dist**2/(2*sigma**2)),0.0) + np.where(reverse>0,np.exp(-reverse**2/(2*sigma**2)),0.0))
     n=len(coords)
     A=sp.csr_matrix((np.r_[a,a],(np.r_[r,c],np.r_[c,r])),shape=(n,n))
     A.eliminate_zeros()
@@ -328,6 +329,7 @@ def cli(args):
                     (out/f'{sid}_seed{seed}_{model}_loss.json').write_text(json.dumps(loss,indent=2))
             score=posthoc_evaluation(embeddings[args.source],embeddings[args.target],ds,dt,K=args.K,tau=args.tau)
             result={'protocol':'strictly_independent_no_MNN_no_cross_slice_objective_v1',
+                'graph_rule':'symmetrized_union_knn',
                 'model':model,'source':args.source,'target':args.target,'seed':seed,'section_initialization_seeds':{sid:local_seed(seed,sid) for sid in (args.source,args.target)},'epochs':0 if model=='pca' else args.epochs,
                 'preprocessing':'independent_HVG_and_independent_PCA_by_section',
                 'cross_section_training':False,

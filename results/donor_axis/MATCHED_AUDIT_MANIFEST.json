@@ -1,0 +1,120 @@
+{
+  "package": "donor_axis_matched_evaluation_20261130",
+  "protocol": "symmetrized_union_knn_fixed_target_donor_first_axis",
+  "source_run_sha256": "02cf40fb95d612492c69b22865c4f0d38faa37dde2754ca9a38c27a070f17991",
+  "source_script_sha256": "792eec0cafa7ae0321ae31bb14dff07b413c470199b48dc218292fce72b64182",
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0"
+  },
+  "n_records": 27,
+  "n_rotations": 270,
+  "checks": {
+    "packaged_verifier": "PASS",
+    "sha256sums": "ALL_OK",
+    "source_npz_hashes_match_original": true,
+    "one_axis_per_donor": true,
+    "fixed_mask_consistent": true,
+    "rotations_orthonormal": true,
+    "nn_recovered_lt_within_1e-12": true,
+    "baseline_match_old_within_6e-7": true,
+    "no_nan_inf": true,
+    "readme_donor_table_match": "<5e-7"
+  },
+  "donor_lt": {
+    "donor1": {
+      "lt_baseline": 0.160276,
+      "lt_proc_auto": 0.490759,
+      "lt_zca_auto": 0.4438,
+      "lt_proc_oracle": 0.507324,
+      "lt_zca_oracle": 0.508524
+    },
+    "donor2": {
+      "lt_baseline": 0.304201,
+      "lt_proc_auto": 0.663069,
+      "lt_zca_auto": 0.526818,
+      "lt_proc_oracle": 0.704902,
+      "lt_zca_oracle": 0.622111
+    },
+    "donor3": {
+      "lt_baseline": 0.142772,
+      "lt_proc_auto": 0.45825,
+      "lt_zca_auto": 0.41003,
+      "lt_proc_oracle": 0.493963,
+      "lt_zca_oracle": 0.545886
+    }
+  },
+  "overall_summary": {
+    "lt_proc_oracle": 0.5687299588062665,
+    "mdiag_proc_oracle": 0.8865215196176666,
+    "lt_proc_auto": 0.5373590815489541,
+    "mdiag_proc_auto": 0.773023458253358,
+    "lt_zca_oracle": 0.5588406135404574,
+    "mdiag_zca_oracle": 0.9536797007447122,
+    "lt_zca_auto": 0.46021587686842613,
+    "mdiag_zca_auto": 0.5974041654993778,
+    "lt_baseline": 0.2024163659137544,
+    "lt_zca_only": 0.23907877836468452
+  },
+  "per_arm": {
+    "lt_proc_oracle": {
+      "donor1": 0.5073243157565671,
+      "donor2": 0.7049022384645369,
+      "donor3": 0.4939633221976954,
+      "overall": 0.5687299588062665
+    },
+    "mdiag_proc_oracle": {
+      "donor1": 0.8790672194302949,
+      "donor2": 0.9148977261192983,
+      "donor3": 0.8655996133034072,
+      "overall": 0.8865215196176666
+    },
+    "lt_proc_auto": {
+      "donor1": 0.490758906984976,
+      "donor2": 0.6630686086099916,
+      "donor3": 0.45824972905189487,
+      "overall": 0.5373590815489541
+    },
+    "mdiag_proc_auto": {
+      "donor1": 0.818446421515812,
+      "donor2": 0.7769469505053186,
+      "donor3": 0.7236770027389431,
+      "overall": 0.773023458253358
+    },
+    "lt_zca_oracle": {
+      "donor1": 0.5085243713879163,
+      "donor2": 0.6221110004242273,
+      "donor3": 0.5458864688092286,
+      "overall": 0.5588406135404574
+    },
+    "mdiag_zca_oracle": {
+      "donor1": 0.9240405005037903,
+      "donor2": 0.9613100463303268,
+      "donor3": 0.9756885554000198,
+      "overall": 0.9536797007447122
+    },
+    "lt_zca_auto": {
+      "donor1": 0.44380024321846334,
+      "donor2": 0.5268178292763044,
+      "donor3": 0.41002955811051056,
+      "overall": 0.46021587686842613
+    },
+    "mdiag_zca_auto": {
+      "donor1": 0.6976754409341629,
+      "donor2": 0.5420110116223547,
+      "donor3": 0.5525260439416161,
+      "overall": 0.5974041654993778
+    },
+    "lt_baseline": {
+      "overall": 0.2024163659137544
+    },
+    "lt_zca_only": {
+      "overall": 0.23907877836468452
+    }
+  },
+  "source_attachment_tar_sha256": "9ba2412ecbe818ab90acfd4b2d535f5d8d1bc154517cd602d3a476309a426cd2",
+  "local_repack_tar": "donor_axis_matched_evaluation_20261130.tar.gz",
+  "local_repack_tar_sha256": "bb5f7cf38d75914dea8a4fc6c6578c489cd679135af32b1024c011d2b4c17b0e"
+}
