@@ -15,9 +15,9 @@ For DLPFC Donors 1 and 2, `repro/h5ad/dlpfc_d1d2/README.md` specifies the spatia
 
 For Donor 3, `repro/h5ad/dlpfc_d3/README.md` specifies the public 10x matrices, LIBD labels, position files, filtering and H5AD writing. Four barcode-only manifests in `data/ordered_barcodes/` restore the input spot order used for the fitted embeddings. For the two mouse sagittal sections, use `repro/h5ad/mouse_sagittal/README.md` and its 10x Visium converter. The conversion reports compare counts, coordinates, annotations, gene order, and spot order where applicable.
 
-## Figure S1B and Table S7
+## Figure S1B and Table S6
 
-`analysis/donor_axis/training/RUN_ON_GPU.sh` trains the manuscript's union-kNN paired models and exports 27 pair–seed NPZ files, including the nine Donor 1 files used for Fig. S1B and the six Donor 1/2 files used for Table S7. Run `analysis/donor_axis/recompute_all_arms.py` on these frozen embeddings for the primary Figures 2–4, Table 1 GraphSAGE LGA rows and Table S2. Run `analysis/donor_axis/recompute_s1b_proc.py` and `analysis/donor_axis/recompute_s7_proc.py` for the centered-Procrustes sensitivities. Verify the input NPZ SHA-256 against the runner's manifest. The released numerical records are in `results/donor_axis/`.
+`analysis/donor_axis/training/RUN_ON_GPU.sh` trains the manuscript's union-kNN paired models and exports 27 pair–seed NPZ files, including the nine Donor 1 files used for Fig. S1B and the six Donor 1/2 files used for Table S6. Run `analysis/donor_axis/recompute_all_arms.py` on these frozen embeddings for the primary Figures 2–4, Table 1 GraphSAGE LGA rows and Table S8. Run `analysis/donor_axis/recompute_s1b_proc.py` and `analysis/donor_axis/recompute_s7_proc.py` for the centered-Procrustes sensitivities. Verify the input NPZ SHA-256 against the runner's manifest. The released numerical records are in `results/donor_axis/`.
 
 ## Figure 6 and Table 1
 
@@ -34,6 +34,6 @@ DATA_DIR=/path/to/dlpfc OUT="$PWD/outputs/independent" \
 
 The new independently fitted GraphSAGE and PCA output records are under `results/union_primary/independent_pairs/` and `independent_canonical/`. This runs the union-kNN GraphSAGE builder and recomputes minimum-change completion. Conditional ZCA at tau 0.1 is a comparison arm; centered Procrustes-only is the recommended independent-section setting.
 
-`results/paired_graph_control/` and `results/independent_graph_control/` contain the matched prior-graph versus union-kNN sensitivity analysis. Stable-ID nearest-neighbor tie handling and spot-order permutation checks are documented there. Table S10 in the supplement gives each experiment's correspondence, whitening, orthogonal completion, transfer direction, and scoring population.
+`results/paired_graph_control/` and `results/independent_graph_control/` contain the matched prior-graph versus union-kNN sensitivity analysis. Stable-ID nearest-neighbor tie handling and spot-order permutation checks are documented there. Table S7 in the supplement gives each experiment's correspondence, whitening, orthogonal completion, transfer direction, and scoring population.
 
-Figure S1A and Table S5 retain separately run exploratory ZCA-assisted comparisons from the union-kNN Stage D batch. Table S5 used a stage-specific scoring population; the manuscript and Table S10 identify this protocol separately from the fixed-population primary analysis.
+Figure S1A and Table S5 retain separately run exploratory ZCA-assisted comparisons from the union-kNN Stage D batch. Table S5 used a stage-specific scoring population; the manuscript and Table S7 identify this protocol separately from the fixed-population primary analysis.
