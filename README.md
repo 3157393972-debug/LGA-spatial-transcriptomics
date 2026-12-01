@@ -24,7 +24,7 @@ conda activate lga-bib-paper1
 ```
 
 For the manuscript-matched version, use the fixed full commit SHA cited in the paper
-in place of the branch name. The repository's default branch contains an earlier version.
+in place of the branch name. The default branch contains the same analysis code and numerical results.
 
 Dependencies and platform setup are described in [Environment](docs/ENVIRONMENT.md).
 
