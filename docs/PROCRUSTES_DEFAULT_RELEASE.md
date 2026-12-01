@@ -19,3 +19,5 @@ The paired training and export procedure is `analysis/donor_axis/training/RUN_ON
 The verified new donor-axis numerical evaluation was run in Python 3.12.14 / NumPy 2.3.5 / SciPy 1.17.0 / scikit-learn 1.8.0. The training archive was generated in the original GPU environment. Rank-deficient centroid fits have multiple optimal orthogonal completions; the evidence package stores every fitted rotation and prediction so the reported LT can be checked without refitting SVD. The 27 source records were re-evaluated together: previous aligned scores are not combined with these values. The unaligned baseline agrees with the source NPZ in all 27 records within 6e-7.
 
 The independent section analysis uses minimum-change completion and conditional ZCA only as a comparator; the paired analysis uses numerical SVD completion. See Table S10 of the manuscript for each experiment's population, grouping, whitening and direction.
+
+Figure S1A, Table S5 and the separate Table S4 representation-construction analysis retain their ZCA-assisted, stage-specific target/predicted-class scoring protocols. They are not substituted for the fixed-population centered-Procrustes primary scores.

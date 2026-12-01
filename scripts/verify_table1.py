@@ -61,26 +61,29 @@ def main():
               {'D1': .130, 'D2': .471, 'D3': .137}[donor])
         close(f'Harmony-GS {donor} (union)', mean(h),
               {'D1': .190, 'D2': .485, 'D3': .134}[donor])
-    original = ROOT / 'results/union_primary/paired'
+    primary = read(ROOT / 'results/donor_axis/donor_axis_matched_all_arms.json')
+    assert primary['protocol'] == 'symmetrized_union_knn_fixed_target_donor_first_axis'
+    assert primary['n_records'] == 27 and primary['n_rotations'] == 270
     expected_pairs = {
         'D1': ['151507->151508', '151508->151509', '151509->151510'],
         'D2': ['151669->151670', '151670->151671', '151671->151672'],
         'D3': ['151673->151674', '151674->151675', '151675->151676'],
     }
     for i, donor in enumerate(('D1', 'D2', 'D3'), 1):
-        rows = read(original / f'donor{i}_unified.json')
+        rows = [r for r in primary['records'] if r['donor'] == f'donor{i}']
         assert len(rows) == 9
         assert sorted({r['pair'] for r in rows}) == expected_pairs[donor]
         assert sorted({r['seed'] for r in rows}) == [42, 123, 456]
         assert len({(r['pair'], r['seed']) for r in rows}) == 9
         assert all(len(r['rotations']) == 10 for r in rows)
+        assert all(r['n_scored'] > 0 and r['n_scored'] <= r['n_target'] for r in rows)
         for field, published in (
-            ('lt_lga_oracle', {'D1': .509, 'D2': .619, 'D3': .547}[donor]),
-            ('lt_lga_auto_gt', {'D1': .441, 'D2': .550, 'D3': .410}[donor]),
+            ('lt_proc_oracle_mean', {'D1': .507, 'D2': .705, 'D3': .494}[donor]),
+            ('lt_proc_auto_mean', {'D1': .491, 'D2': .663, 'D3': .458}[donor]),
         ):
             value = mean(r[field] for r in rows)
-            close(f'LGA-{"Oracle" if field == "lt_lga_oracle" else "Auto"}-GS {donor} '
-                  '(union 10-rotation run)', value, published)
+            close(f'LGA-{"Oracle" if field == "lt_proc_oracle_mean" else "Auto"}-GS {donor} '
+                  '(fixed-target centered Procrustes, ten rotations)', value, published)
 
 
 if __name__ == '__main__':
