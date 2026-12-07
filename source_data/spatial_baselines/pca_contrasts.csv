@@ -1,0 +1,5 @@
+table,metric,spatial_baseline,baseline_mean,LGA_Auto_mean,delta_LGA_minus_baseline,ci95_low,ci95_high,n_donors,n_pair_seed_obs,excludes_zero,seed_note
+Table3_PCA_Independent,LT,spatial_depth_1nn,0.4576758630181301,0.5638396730253997,0.10616381000726954,-0.087240743947668,0.2995683639622071,3,27,False,9 pairs x 3 seed labels; PCA H identical across seeds
+Table3_PCA_Independent,BA,spatial_depth_1nn,0.3878222130283921,0.4791985412836737,0.0913763282552815,-0.17324458401917908,0.355997240529742,3,27,False,9 pairs x 3 seed labels; PCA H identical across seeds
+Table3_PCA_Independent,LT,spatial_group_majority,0.529669007445006,0.5638396730253997,0.034170665580393625,-0.16829051592013713,0.23663184708092436,3,27,False,9 pairs x 3 seed labels; PCA H identical across seeds
+Table3_PCA_Independent,BA,spatial_group_majority,0.37928564682946414,0.4791985412836737,0.09991289445420946,-0.059116098305818154,0.2589418872142371,3,27,False,9 pairs x 3 seed labels; PCA H identical across seeds
