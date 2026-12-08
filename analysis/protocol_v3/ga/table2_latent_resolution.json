@@ -1,0 +1,23 @@
+{
+  "csv": "/root/autodl-tmp/GA_SUPPLEMENT_20261206/THREE_GROUP_OUT/three_group_level_full.csv",
+  "rows": 567,
+  "distinct_latents": 81,
+  "distinct_masks": 9,
+  "latent_dirs": {
+    "/root/autodl-tmp/GA_SUPPLEMENT_20261206/OUT/paired": 81,
+    "/root/autodl-tmp/FINAL_GATE_66b8928_20261206/OFFICIAL_BATCH": 234
+  },
+  "npz_indexed": 147,
+  "unresolved_rows": 0,
+  "unresolved_examples": [],
+  "rows_by_condition": {
+    "shared_hvg": 189,
+    "indep_hvg": 189,
+    "indep_enc": 189
+  },
+  "rows_by_train_config": {
+    "a686e779e07f": 189,
+    "7a127271dfe6": 378
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,31 @@
+# Locked post-hoc controls for protocol v2 full experiment.
+# Harmony parameters are fixed here BEFORE any full result is seen.
+posthoc:
+  mask_rules: [prediction_dependent, frozen_common_class]
+  groups: [oracle, auto]
+  arms:
+    P1: {alignment: zca_svd, primary_mask: prediction_dependent, role: historical_downstream_control}
+    P2: {alignment: zca_svd, primary_mask: frozen_common_class, role: mask_only_change}
+    P3: {alignment: centered_svd, primary_mask: prediction_dependent, role: zca_removed_only}
+    P4: {alignment: centered_svd, primary_mask: frozen_common_class, role: new_formal_protocol}
+  baseline:
+    alignment: none
+  zca_only:
+    enabled: true
+    epsilon: 0.00000001
+    groups: [none]
+  harmony:
+    enabled: true
+    sigma: 0.1
+    nclust: null
+    max_iter_harmony: 10
+    ncores: 4
+    seed: 42
+    input: rotated_source_vs_target
+    centering: per_slice_center
+    batch_key: section_id
+    groups: [none]
+  metrics:
+    LT: [all_stages, both_masks]
+    probe: [all_stages, source_true_labels]
+    mdiag: [all_stages, true_common_anatomical_classes]

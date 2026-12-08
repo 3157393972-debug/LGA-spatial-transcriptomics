@@ -1,8 +1,8 @@
 # LGA: Latent Geometry Adjustment for Spatial Transcriptomics
 
-**Latent Geometry Adjustment (LGA)** harmonizes pre-computed representations across spatial transcriptomics sections. The primary spatial graph is symmetric union-kNN. The default alignment centers the section embeddings and applies structure-guided orthogonal Procrustes. The paired-training numerical SVD and independently fitted minimum-change orthogonal completions are specified in the protocol guide. Covariance whitening is an ablation, not an automatically selected step.
+**Latent Geometry Adjustment (LGA)** harmonizes pre-computed representations across spatial transcriptomics sections. The primary spatial graph is symmetric union-kNN. The default alignment centers the section embeddings and applies structure-guided orthogonal Procrustes. The revised manuscript uses numerical-SVD orthogonal completion in its default protocol; minimum-change completion is a sensitivity comparison. Earlier public protocols are described separately in the protocol guide. Covariance whitening is an ablation, not an automatically selected step.
 
-The manuscript-matched union-kNN training code and numerical records are mapped in [Procrustes default release](docs/PROCRUSTES_DEFAULT_RELEASE.md). The index-dependent graph implementations are retained separately for the matched sensitivity analysis.
+The current manuscript source records, frozen v3 code, and manuscript-matched Fig. 6 pair and rotation records are mapped in [Results index](docs/RESULTS_INDEX.md). [Release status](docs/RELEASE_STATUS.md) identifies the archived inputs and the scope of verification; [Public file audit](docs/PUBLICATION_SCOPE.md) explains which files are retained. Earlier Fig. 6 and graph-rule control results are retained as historical comparators and must not be used as sources for the current figure.
 
 ## Method
 
@@ -18,13 +18,11 @@ The source and target embeddings must have the same latent dimension, with one g
 ```bash
 git clone https://github.com/3157393972-debug/LGA-spatial-transcriptomics.git
 cd LGA-spatial-transcriptomics
-git checkout proc-default-20261130
 conda env create -f environment.yml
 conda activate lga-bib-paper1
 ```
 
-For the manuscript-matched version, use the fixed full commit SHA cited in the paper
-in place of the branch name. The default branch contains the same analysis code and numerical results.
+Use the published commit SHA to pin the exact version cited in the manuscript or response letter.
 
 Dependencies and platform setup are described in [Environment](docs/ENVIRONMENT.md).
 
@@ -40,10 +38,11 @@ The example constructs ordered spatial groups, applies the recommended Procruste
 
 ## Numerical results and analysis
 
-Check the included numerical summaries and run the software tests:
+Check the included source-data summaries and run the software tests:
 
 ```bash
-python scripts/verify_aggregates.py
+python verify_source_data.py
+python scripts/verify_aggregates.py  # historical aggregate checks
 python -m unittest discover -s tests -v
 ```
 
@@ -56,7 +55,7 @@ DATA_DIR=/path/to/dlpfc OUT="$PWD/outputs/independent" \
 
 Input identifiers, analysis entry points and the distinct evaluation protocols are described in [Reproducing results](docs/REPRODUCING_RESULTS.md) and [Protocol guide](docs/PROTOCOL_BOUNDARIES.md).
 
-This release includes union-kNN training, the matched centered-Procrustes reanalysis, public-data-to-H5AD procedures, the nine-input Figure S1B export, Figure 6 and Table 1 entry points, and matched graph-rule controls. [Procrustes default release](docs/PROCRUSTES_DEFAULT_RELEASE.md) maps the main figures and tables to their records.
+This release includes verified archived source records, the frozen v3 tree, primary Protocol v2 code, public-data-to-H5AD procedures and historical controls. See [Results index](docs/RESULTS_INDEX.md) and [Release status](docs/RELEASE_STATUS.md) for the exact provenance and verification scope before citing a workflow as reproduced.
 
 ## Data
 

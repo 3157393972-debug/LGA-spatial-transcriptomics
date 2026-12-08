@@ -1,3 +1,5 @@
+> Historical analysis record. Figure/table numbers and defaults below refer to an earlier manuscript protocol. For the revised manuscript use [Results index](RESULTS_INDEX.md), [Protocol boundaries](PROTOCOL_BOUNDARIES.md), and [Release status](RELEASE_STATUS.md).
+
 # Union-kNN graph rerun and intermediate outputs
 
 The revised manuscript uses a symmetric union of spatial 10-nearest-neighbor relationships for all graph-dependent primary analyses. For an unordered pair, either directed kNN relationship is sufficient to retain the edge. This page documents the Stage D graph rerun that supplied frozen embeddings and separately run comparisons. The final paired centered-Procrustes primary scores and their fixed target population are mapped in [Procrustes default release](PROCRUSTES_DEFAULT_RELEASE.md). The index-dependent graph is retained only for the matched sensitivity control reported in the response to the editor. Equal-distance kNN ties are resolved using stable spot identifiers in the permutation check.

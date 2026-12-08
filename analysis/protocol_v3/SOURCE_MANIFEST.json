@@ -1,0 +1,126 @@
+{
+  "asset": "unified_protocol_v3_frozen_source",
+  "exported_at": "2026-12-07 (UTC+8)",
+  "commit": "66b89287097753375243305d4675862d938049b1",
+  "commit_short": "66b8928",
+  "committer_date": "2026-12-06T12:10:02+08:00",
+  "branch": "master",
+  "tags": [],
+  "worktree_clean": true,
+  "n_files": 25,
+  "config_sha256": "7a127271dfe6844de410c87e33a65b02b1fe04ebc7777bf0ceba9bc31c1aa934",
+  "config_sha256_in_batch_manifest": "7a127271dfe6844de410c87e33a65b02b1fe04ebc7777bf0ceba9bc31c1aa934",
+  "config_matches_batch_manifest": true,
+  "batch_manifest_commit": "66b89287097753375243305d4675862d938049b1",
+  "batch_commit_matches": true,
+  "batch_expected": {
+    "paired_runs": 54,
+    "independent_fits": 36,
+    "paired_records": 162,
+    "independent_records": 243,
+    "total_records": 405
+  },
+  "files": {
+    ".gitignore": {
+      "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+      "bytes": 19
+    },
+    "EXPERIMENT_DESIGN.md": {
+      "sha256": "3bc03e6e711e5f7e0a81d3408d1b1114fff43772f75b42819c346275b463c4f1",
+      "bytes": 5874
+    },
+    "PROTOCOL.md": {
+      "sha256": "376cc60fdc1d3e43c0af6a197d6b21b7f7509d1c48459a6ec4f6e0536196b7d4",
+      "bytes": 6766
+    },
+    "config/table_dependencies.yaml": {
+      "sha256": "eafcb4db441b5e4dd5dc9bdb32df4cb2840f524d16cd6be0e541a5b2f4349f09",
+      "bytes": 2670
+    },
+    "config/unified_protocol_v3.yaml": {
+      "sha256": "7a127271dfe6844de410c87e33a65b02b1fe04ebc7777bf0ceba9bc31c1aa934",
+      "bytes": 5788
+    },
+    "reports/table2_cell_mapping_historical.csv": {
+      "sha256": "2b64fddca41f3a1ec7a92ca4a4b66c523e856c1f361525579887b2a0cc619f9e",
+      "bytes": 2240
+    },
+    "scripts/build_all_tables.py": {
+      "sha256": "e3b88923cdb72654c72889e42e60d623e7b42c1a65d087d09eedc8a6d1a93b6d",
+      "bytes": 12808
+    },
+    "scripts/build_cell_mapping.py": {
+      "sha256": "17654884219280a28169e3030d5b6c7bfe8c398963a3471c29fbb36286c666ce",
+      "bytes": 3305
+    },
+    "scripts/collect_and_summarize.py": {
+      "sha256": "3cc3d345a0377a9cec178cf6cb35e70efbb23ef5cd2507eabc75372c8f98b540",
+      "bytes": 5537
+    },
+    "scripts/posthoc_independent.py": {
+      "sha256": "58ecec2084f8b3d54bcadf0520aa2e112a8d5753dd82a46a390f715fe8c80257",
+      "bytes": 9745
+    },
+    "scripts/run_batch.py": {
+      "sha256": "9ae5c0be63ecfb56cd9a3efe65f6a390f1448f795827b01b4a32663dcf8eaa00",
+      "bytes": 5719
+    },
+    "scripts/trial_independent.py": {
+      "sha256": "ac7a1075feb527ef74c058c023283171f5eda6142be54080680bbf1cfb10e2e0",
+      "bytes": 19996
+    },
+    "scripts/trial_run.py": {
+      "sha256": "25752ac49c0264e752d352f4bccc1044d2e6f579b47d22b43592cf21b80cbc28",
+      "bytes": 18310
+    },
+    "scripts/validate_conditional_zca.py": {
+      "sha256": "26b15964ba7bb7fe35e92d114381db85d2beac69549e901e3073bb3641f40b80",
+      "bytes": 11538
+    },
+    "scripts/validate_label_mapping.py": {
+      "sha256": "6f7d8452f6f5853f94e9935c8b6f60cd80279cf8cbad8a875f28c4d1562894aa",
+      "bytes": 5829
+    },
+    "scripts/verify_independent.py": {
+      "sha256": "3a3034d11b7b3971a6bacda1baeb937cd1d935d283c59f6b3b0614ad69db5623",
+      "bytes": 11648
+    },
+    "scripts/verify_trial.py": {
+      "sha256": "15f235e92b856c97ad5fde24d014de11d6a1bf74a51fbf1a0a1e0062e72550e3",
+      "bytes": 7100
+    },
+    "src/data.py": {
+      "sha256": "e96f714e6dd10e209dccbb0f2c5f5684a1085089d48ab59a91f89c3e38232078",
+      "bytes": 5459
+    },
+    "src/evaluate.py": {
+      "sha256": "d35517be38046c8298595e219113d76c3c430ae33106b7522f5af9a2e118a0cd",
+      "bytes": 8233
+    },
+    "src/graph.py": {
+      "sha256": "07a19953bacbdb60724ae09eb903e11e07dcb2b9050cc155ca3f2569802c2573",
+      "bytes": 6012
+    },
+    "src/independent.py": {
+      "sha256": "91a3019122134c5fe8f3839ae4142531481518831bc77b753a33a9d2ab80da01",
+      "bytes": 3572
+    },
+    "src/model.py": {
+      "sha256": "c86f4cbb1b0dd137b04654cdf6ab95a2489dbd21893cadd7e4dbe96cc6c441f0",
+      "bytes": 9989
+    },
+    "src/posthoc_v2.py": {
+      "sha256": "9e2653ab69fafc23644f651cf2896e09e755986eb4a403939eebcfdc195213af",
+      "bytes": 9312
+    },
+    "src/protocol.py": {
+      "sha256": "6a0029009c960c4b52b915e7a1d032a7e93c7982e9e7ab48f35bc72bce223a79",
+      "bytes": 3297
+    },
+    "tests/test_hotfix_20261206.py": {
+      "sha256": "ba89eca3e9f58aa9f6a26549057a4983cc132bf16785a7d7bf9ea8e8d3feee3f",
+      "bytes": 7690
+    }
+  },
+  "git_bundle": "unified_rebuild_v3_all_refs.bundle (\u5b8c\u6574\u5386\u53f2\uff0c\u542b\u5168\u90e8\u63d0\u4ea4\u5bf9\u8c61)"
+}

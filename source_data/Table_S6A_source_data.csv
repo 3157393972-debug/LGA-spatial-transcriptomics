@@ -1,0 +1,13 @@
+Donor,Spatial axis,Binning,Mean LT,Delta LT
+D1,Donor-first,Equal-width,0.4842,+0.0000
+D1,Donor-first,Pooled quantile,0.4928,+0.0087
+D1,Section-specific PCA,Equal-width,0.4216,−0.0626
+D1,Section-specific PCA,Pooled quantile,0.4369,−0.0473
+D2,Donor-first,Equal-width,0.6640,+0.0000
+D2,Donor-first,Pooled quantile,0.6677,+0.0037
+D2,Section-specific PCA,Equal-width,0.6504,−0.0136
+D2,Section-specific PCA,Pooled quantile,0.6530,−0.0111
+D3,Donor-first,Equal-width,0.4580,+0.0000
+D3,Donor-first,Pooled quantile,0.4699,+0.0119
+D3,Section-specific PCA,Equal-width,0.4356,−0.0225
+D3,Section-specific PCA,Pooled quantile,0.4154,−0.0426

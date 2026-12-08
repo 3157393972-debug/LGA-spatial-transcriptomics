@@ -1,3 +1,5 @@
+> Historical analysis record. Figure/table numbers and defaults below refer to an earlier manuscript protocol. For the revised manuscript use [Results index](RESULTS_INDEX.md), [Protocol boundaries](PROTOCOL_BOUNDARIES.md), and [Release status](RELEASE_STATUS.md).
+
 # Centered Procrustes default analysis
 
 The method centers the two section representations and fits an orthogonal Procrustes transform to corresponding anatomical layers (Oracle) or ordered spatial groups (Auto). Full ZCA before Procrustes is retained as a matched ablation. The spatial graph is symmetric union-kNN. Paired training uses a donor-first tissue-depth axis for Auto and the same preselected common-anatomical-class target mask for all paired comparison stages. Seeds 42, 123 and 456 are technical repeats within three donors; each of the nine adjacent pairs has ten fixed orthogonal rotations per seed.

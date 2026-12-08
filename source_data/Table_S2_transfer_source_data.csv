@@ -1,0 +1,6 @@
+Stage,Historical,Union,Delta LT,Observed range
+baseline,0.1968,0.2021,+0.0052,"[-0.2014, +0.2676]"
+Auto_conditional,0.4826,0.4807,-0.0019,"[-0.0356, +0.0330]"
+Auto_procrustes_only,0.5586,0.5737,+0.0151,"[-0.0833, +0.1439]"
+Auto_always_ZCA,0.4826,0.4807,-0.0019,"[-0.0356, +0.0330]"
+Oracle_conditional,0.6211,0.6339,+0.0128,"[-0.0198, +0.0330]"

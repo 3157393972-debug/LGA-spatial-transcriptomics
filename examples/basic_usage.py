@@ -28,7 +28,7 @@ def main():
     )
     aligned_source, aligned_target, info = harmonize(
         source, target, source_groups, target_groups,
-        whitening="never", completion="min_change",
+        whitening="never", completion="svd_default",
     )
 
     assert aligned_source.shape == aligned_target.shape == (n, dimension)

@@ -1,0 +1,13 @@
+﻿table,condition,arm,metric,published_mean,published_sd,filter,n,recomputed_mean,recomputed_sample_sd,mean_match_3dp,sd_match_3dp,note
+Table 2,indep_hvg,G0,LT,0.468,0.141,cond=indep_hvg AND code=G0,27,0.4684252482,0.1467016938,True,False,recomputed from raw records; published values are audit anchors only
+Table 2,indep_hvg,G8,LT,0.563,0.065,cond=indep_hvg AND code=G8,27,0.5597958928,0.0608581355,False,False,recomputed from raw records; published values are audit anchors only
+Table 2,indep_hvg,G7,LT,0.462,0.064,cond=indep_hvg AND code=G7,27,0.4570424597,0.0640348100,False,True,recomputed from raw records; published values are audit anchors only
+Table 2,indep_hvg,G0,Mdiag,0.546,0.33,cond=indep_hvg AND code=G0,27,0.5587838851,0.3114614426,False,False,recomputed from raw records; published values are audit anchors only
+Table 2,indep_hvg,G8,Mdiag,0.953,0.027,cond=indep_hvg AND code=G8,27,0.9543755684,0.0263837902,False,False,recomputed from raw records; published values are audit anchors only
+Table 2,indep_hvg,G7,Mdiag,0.596,0.104,cond=indep_hvg AND code=G7,27,0.6004200244,0.1017920703,False,False,recomputed from raw records; published values are audit anchors only
+Table 2,indep_enc,G0,LT,0.387,0.15,cond=indep_enc AND code=G0,27,0.3886991930,0.1407070856,False,False,recomputed from raw records; published values are audit anchors only
+Table 2,indep_enc,G8,LT,0.557,0.069,cond=indep_enc AND code=G8,27,0.5508243633,0.0670671016,False,False,recomputed from raw records; published values are audit anchors only
+Table 2,indep_enc,G7,LT,0.436,0.072,cond=indep_enc AND code=G7,27,0.4340437851,0.0701898773,False,False,recomputed from raw records; published values are audit anchors only
+Table 2,indep_enc,G0,Mdiag,0.361,0.401,cond=indep_enc AND code=G0,27,0.3619298209,0.4060122292,False,False,recomputed from raw records; published values are audit anchors only
+Table 2,indep_enc,G8,Mdiag,0.959,0.029,cond=indep_enc AND code=G8,27,0.9601058839,0.0277585505,False,False,recomputed from raw records; published values are audit anchors only
+Table 2,indep_enc,G7,Mdiag,0.553,0.146,cond=indep_enc AND code=G7,27,0.5575703945,0.1376129250,False,False,recomputed from raw records; published values are audit anchors only

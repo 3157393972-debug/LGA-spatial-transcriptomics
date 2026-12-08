@@ -13,7 +13,7 @@ ranks={}
 count=0
 for f in sorted(B.glob('pair_*.json')):
  x=json.load(open(f));s=x['source'];t=x['target'];seed=x['seed'];model=x['model']
- a=np.load(B/f'{s}_seed{seed}_{model}_independent.npz');b=np.load(B/f'{t}_seed{seed}_{model}_independent.npz');hs=a['H'];ht=b['H'];axis=m.axis_from_source(a['coords']);gs,gt,_=m.auto_groups(a['coords'],b['coords'],axis,K=7)
+ a=np.load(B/f'{s}_seed{seed}_{model}_independent.npz');b=np.load(B/f'{t}_seed{seed}_{model}_independent.npz');hs=a['H'];ht=b['H'];axis=m.axis_from_source(a['coords']);gs,gt,_=m.auto_groups(a['coords'],b['coords'],axis,K=7,scheme='pooled_quantile')
  if m.covariance_distance(hs,ht)>.1:S=m.zca(hs);T=m.zca(ht)
  else:S=hs.astype(float)-hs.mean(0);T=ht.astype(float)-ht.mean(0)
  common=[int(j) for j in sorted(set(gs)&set(gt)) if (gs==j).sum()>=20 and (gt==j).sum()>=20]

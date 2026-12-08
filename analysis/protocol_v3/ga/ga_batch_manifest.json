@@ -1,0 +1,240 @@
+{
+  "status": "GA_DONE",
+  "purpose": "G-A shared_pair HVG + shared encoder, 27 paired representations",
+  "condition": "shared_hvg",
+  "condition_spec": {
+    "hvg_scope": "shared_pair",
+    "shared_encoder": true,
+    "training": "paired_joint"
+  },
+  "config_path": "/root/autodl-tmp/GA_SUPPLEMENT_20261206/unified_protocol_v3_shared_hvg.yaml",
+  "config_sha256": "a686e779e07f2c6bebe7ac5531ddd3110b07990b985ed27f9d2d3f0735688499",
+  "base_config_sha256": "7a127271dfe6844de410c87e33a65b02b1fe04ebc7777bf0ceba9bc31c1aa934",
+  "git": {
+    "commit": "66b89287097753375243305d4675862d938049b1",
+    "status_porcelain": ""
+  },
+  "expected_runs": 27,
+  "plan": [
+    {
+      "donor": "D1",
+      "pair": "AB",
+      "source": 151507,
+      "target": 151508,
+      "condition": "shared_hvg",
+      "seed": 42
+    },
+    {
+      "donor": "D1",
+      "pair": "AB",
+      "source": 151507,
+      "target": 151508,
+      "condition": "shared_hvg",
+      "seed": 123
+    },
+    {
+      "donor": "D1",
+      "pair": "AB",
+      "source": 151507,
+      "target": 151508,
+      "condition": "shared_hvg",
+      "seed": 456
+    },
+    {
+      "donor": "D1",
+      "pair": "BC",
+      "source": 151508,
+      "target": 151509,
+      "condition": "shared_hvg",
+      "seed": 42
+    },
+    {
+      "donor": "D1",
+      "pair": "BC",
+      "source": 151508,
+      "target": 151509,
+      "condition": "shared_hvg",
+      "seed": 123
+    },
+    {
+      "donor": "D1",
+      "pair": "BC",
+      "source": 151508,
+      "target": 151509,
+      "condition": "shared_hvg",
+      "seed": 456
+    },
+    {
+      "donor": "D1",
+      "pair": "CD",
+      "source": 151509,
+      "target": 151510,
+      "condition": "shared_hvg",
+      "seed": 42
+    },
+    {
+      "donor": "D1",
+      "pair": "CD",
+      "source": 151509,
+      "target": 151510,
+      "condition": "shared_hvg",
+      "seed": 123
+    },
+    {
+      "donor": "D1",
+      "pair": "CD",
+      "source": 151509,
+      "target": 151510,
+      "condition": "shared_hvg",
+      "seed": 456
+    },
+    {
+      "donor": "D2",
+      "pair": "AB",
+      "source": 151669,
+      "target": 151670,
+      "condition": "shared_hvg",
+      "seed": 42
+    },
+    {
+      "donor": "D2",
+      "pair": "AB",
+      "source": 151669,
+      "target": 151670,
+      "condition": "shared_hvg",
+      "seed": 123
+    },
+    {
+      "donor": "D2",
+      "pair": "AB",
+      "source": 151669,
+      "target": 151670,
+      "condition": "shared_hvg",
+      "seed": 456
+    },
+    {
+      "donor": "D2",
+      "pair": "BC",
+      "source": 151670,
+      "target": 151671,
+      "condition": "shared_hvg",
+      "seed": 42
+    },
+    {
+      "donor": "D2",
+      "pair": "BC",
+      "source": 151670,
+      "target": 151671,
+      "condition": "shared_hvg",
+      "seed": 123
+    },
+    {
+      "donor": "D2",
+      "pair": "BC",
+      "source": 151670,
+      "target": 151671,
+      "condition": "shared_hvg",
+      "seed": 456
+    },
+    {
+      "donor": "D2",
+      "pair": "CD",
+      "source": 151671,
+      "target": 151672,
+      "condition": "shared_hvg",
+      "seed": 42
+    },
+    {
+      "donor": "D2",
+      "pair": "CD",
+      "source": 151671,
+      "target": 151672,
+      "condition": "shared_hvg",
+      "seed": 123
+    },
+    {
+      "donor": "D2",
+      "pair": "CD",
+      "source": 151671,
+      "target": 151672,
+      "condition": "shared_hvg",
+      "seed": 456
+    },
+    {
+      "donor": "D3",
+      "pair": "AB",
+      "source": 151673,
+      "target": 151674,
+      "condition": "shared_hvg",
+      "seed": 42
+    },
+    {
+      "donor": "D3",
+      "pair": "AB",
+      "source": 151673,
+      "target": 151674,
+      "condition": "shared_hvg",
+      "seed": 123
+    },
+    {
+      "donor": "D3",
+      "pair": "AB",
+      "source": 151673,
+      "target": 151674,
+      "condition": "shared_hvg",
+      "seed": 456
+    },
+    {
+      "donor": "D3",
+      "pair": "BC",
+      "source": 151674,
+      "target": 151675,
+      "condition": "shared_hvg",
+      "seed": 42
+    },
+    {
+      "donor": "D3",
+      "pair": "BC",
+      "source": 151674,
+      "target": 151675,
+      "condition": "shared_hvg",
+      "seed": 123
+    },
+    {
+      "donor": "D3",
+      "pair": "BC",
+      "source": 151674,
+      "target": 151675,
+      "condition": "shared_hvg",
+      "seed": 456
+    },
+    {
+      "donor": "D3",
+      "pair": "CD",
+      "source": 151675,
+      "target": 151676,
+      "condition": "shared_hvg",
+      "seed": 42
+    },
+    {
+      "donor": "D3",
+      "pair": "CD",
+      "source": 151675,
+      "target": 151676,
+      "condition": "shared_hvg",
+      "seed": 123
+    },
+    {
+      "donor": "D3",
+      "pair": "CD",
+      "source": 151675,
+      "target": 151676,
+      "condition": "shared_hvg",
+      "seed": 456
+    }
+  ],
+  "output_root": "/root/autodl-tmp/GA_SUPPLEMENT_20261206/OUT",
+  "dry_run": false,
+  "note": "Only new output root is written. Frozen Table2 assets are read-only inputs.",
+  "completed_runs": 27
+}

@@ -1,0 +1,13 @@
+donor,condition,mean_LT,population_SD
+D1,Original,0.4901,0.0389
+D1,Rotated,0.1719,0.0344
+D1,Oracle,0.5155,0.0736
+D1,Auto,0.4842,0.0909
+D2,Original,0.6141,0.0916
+D2,Rotated,0.3100,0.0964
+D2,Oracle,0.7116,0.0207
+D2,Auto,0.6640,0.0482
+D3,Original,0.3106,0.0328
+D3,Rotated,0.1463,0.0103
+D3,Oracle,0.5020,0.0410
+D3,Auto,0.4580,0.0581

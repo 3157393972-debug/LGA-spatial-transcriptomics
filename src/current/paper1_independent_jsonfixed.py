@@ -176,7 +176,7 @@ def axis_from_source(coords):
     v=vertices[np.argmax(np.linalg.norm(vertices-center,axis=1))]-center
     return v/(np.linalg.norm(v)+1e-8)
 
-def auto_groups(cs,ct,axis,K=7,scheme='pooled_quantile'):
+def auto_groups(cs,ct,axis,K=7,scheme='equal_width'):
     a=np.asarray(cs)@axis;b=np.asarray(ct)@axis
     # Normalize per section first, so differing coordinate ranges do not
     # by themselves assign all source spots to earlier groups.
@@ -196,12 +196,11 @@ def canonical_rotation(Cs,Ct):
     W=Bt.T@A.T
     return U[:,:r]@Vt[:r,:]+U0@W@V0t,r
 
-def harmonize(Hs,Ht,gs,gt,whitening='never',tau=0.1,min_group_spots=20,completion='min_change'):
-    """Independent-section default: centered Procrustes with minimum-change completion.
+def harmonize(Hs,Ht,gs,gt,whitening='never',tau=0.1,min_group_spots=20,completion='svd_default'):
+    """Centered numerical-SVD Procrustes without whitening by default.
 
-    Pass whitening='conditional', completion='svd_default' to reproduce the
-    original exploratory independent-section fit. The canonical archived
-    Table S8/S9 reanalysis uses completion='min_change_sensitivity_only'.
+    Use completion='min_change' for the orthogonal-completion sensitivity
+    analysis, or whitening='conditional' for the historical comparator.
     """
     d=covariance_distance(Hs,Ht)
     active=whitening=='always' or (whitening=='conditional' and d>tau)
@@ -249,11 +248,9 @@ def within_slice_probe(H,labels,seed=42):
             'n_labelled':int(len(y)),'class_counts':counts}
 
 def posthoc_evaluation(hs,ht,ds,dt,K=7,tau=0.1,min_group_spots=20,completion='svd_default'):
-    """Historical multi-variant evaluator; default SVD retained for exact replay.
+    """Historical multi-variant evaluator with numerical-SVD completion.
 
-    The public harmonize() default is the independent-section recommendation.
-    This evaluator explicitly preserves the original SVD replay protocol;
-    recompute_canonical.py injects minimum-change completion for S8/S9.
+    Its pooled-quantile grouping and comparison arms are experiment-specific.
     """
     axis=axis_from_source(ds['coords'])
     gs,gt,edges=auto_groups(ds['coords'],dt['coords'],axis,K,'pooled_quantile')

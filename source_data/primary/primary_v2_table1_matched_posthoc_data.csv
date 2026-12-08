@@ -1,0 +1,16 @@
+donor,method_id,source_arm,source_group,mask_rule,repr_id,LT_mean_rot1_10_frozen
+D1,none,baseline,none,frozen_common_class,graphsage_v2_frozen,0.17186094584138695
+D1,harmony,harmony,none,frozen_common_class,graphsage_v2_frozen,0.2394423654482527
+D1,lga_oracle,P4,oracle,frozen_common_class,graphsage_v2_frozen,0.5155297084511068
+D1,zca_lga_oracle,P2,oracle,frozen_common_class,graphsage_v2_frozen,0.5093644156377062
+D1,lga_auto,P4,auto,frozen_common_class,graphsage_v2_frozen,0.4841620533316291
+D2,none,baseline,none,frozen_common_class,graphsage_v2_frozen,0.30997137013045156
+D2,harmony,harmony,none,frozen_common_class,graphsage_v2_frozen,0.3264368551911366
+D2,lga_oracle,P4,oracle,frozen_common_class,graphsage_v2_frozen,0.7116382175291954
+D2,zca_lga_oracle,P2,oracle,frozen_common_class,graphsage_v2_frozen,0.6219325055173753
+D2,lga_auto,P4,auto,frozen_common_class,graphsage_v2_frozen,0.6640149242675636
+D3,none,baseline,none,frozen_common_class,graphsage_v2_frozen,0.14632915863688536
+D3,harmony,harmony,none,frozen_common_class,graphsage_v2_frozen,0.16140382086507798
+D3,lga_oracle,P4,oracle,frozen_common_class,graphsage_v2_frozen,0.5020097316369481
+D3,zca_lga_oracle,P2,oracle,frozen_common_class,graphsage_v2_frozen,0.5496647789524063
+D3,lga_auto,P4,auto,frozen_common_class,graphsage_v2_frozen,0.45802806390033285

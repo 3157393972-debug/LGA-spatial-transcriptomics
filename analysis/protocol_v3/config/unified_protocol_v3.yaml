@@ -1,0 +1,190 @@
+# Unified rebuild protocol v3 for Table 2 / Table 3 / Table S1 / S2 / S4.
+# This is a NEW frozen protocol. It does not describe or alter any historical run.
+# Every runtime parameter used by src/*.py comes from this file.
+
+protocol:
+  name: lga_unified_rebuild_v3
+  version: "3.0"
+  based_on: protocol_v2_primary
+  changes_from_v1:
+    - stable_spot_id_tie_break
+    - centered_procrustes_default_with_zca_ablation
+    - frozen_common_class_lt_mask
+  changes_from_v2:
+    - random_seed_set_before_model_initialisation
+    - explicit_adjacency_sha256_and_permuted_spot_jaccard
+    - one_record_per_pair_seed_arm_mask_with_full_provenance
+    - frozen_table_cell_mapping_from_raw_records
+  historical_assets: read_only
+
+data:
+  dlpfc_dir: /root/autodl-tmp/j
+  dataset: dlpfc_12_sections_3_donors
+  donors:
+    D1: [151507, 151508, 151509, 151510]
+    D2: [151669, 151670, 151671, 151672]
+    D3: [151673, 151674, 151675, 151676]
+  pair_rule: AB_BC_CD_per_donor
+
+pilot:
+  source: 151507
+  target: 151508
+  seed: 42
+  epochs: 500
+
+preprocessing:
+  hvg: 2000
+  hvg_scope: per_section
+  pca: 50
+  hvg_flavor: seurat_v3
+  min_cells: 10
+  min_genes: 100
+  normalize_target_sum: 10000
+  log1p: true
+  scale: true
+  pca_seed: 42
+
+graphsage:
+  training: paired_joint
+  shared_encoder: true
+  input_dim: 50
+  hidden_dim: 64
+  output_dim: 32
+  n_communities: 7
+  temperature: 0.18
+  lambda_anchor: 5.0
+  lambda_domain: 0.3
+  lambda_community: 0.3
+  lambda_laplacian: 0.01
+  lambda_entropy: 0.03
+  lambda_balance: 0.0
+  lambda_cst_entropy: 0.01
+  lambda_mu_align: 0.2
+  lr: 0.001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  n_epochs: 500
+  seeds: [42, 123, 456]
+  confidence_mask_threshold: 0.7
+
+mnn:
+  k_nn: 10
+  top_pct: 0.05
+  min_anchors: 50
+
+graph:
+  rule: symmetric_union_knn
+  k: 10
+  tie_break: stable_spot_id
+  distance: euclidean
+  bandwidth: median_nonzero_neighbor_distance
+  kernel: gaussian
+  self_loops_in_normalization: true
+  symmetric_reduction: average
+  preserve_historical_edge_weight: true
+
+spatial_prior:
+  axis: donor_first
+  donor_first_sections:
+    D1: 151507
+    D2: 151669
+    D3: 151673
+  auto_K: 7
+  binning: equal_width
+
+alignment:
+  default: centered_procrustes
+  zca_ablation: true
+  zca_epsilon: 0.00000001
+  completion: numerical_svd
+  svd_full_matrices: true
+  group_rule_oracle: actual_shared_anatomical_classes
+  oracle_class_order: [L1, L2, L3, L4, L5, L6, WM]
+  group_rule_auto: spatial_depth_equal_width
+
+evaluation:
+  direction: source_to_target
+  transfer_kernel: nearest_neighbor_cosine
+  primary_lt_mask: frozen_common_class
+  table2_primary_lt_mask: frozen_common_class
+  table3_primary_lt_mask: legacy_all_annotated
+  reported_lt_masks: [frozen_common_class, legacy_all_annotated]
+  frozen_mask_definition: target_spots_whose_true_label_is_in_source_target_true_class_intersection
+  all_annotated_mask_definition: all_non_nan_annotated_target_spots_with_mapped_class_in_declared_ba_set
+  mask_frozen_before_perturbation: true
+  ba_class_set: [L1, L2, L3, L4, L5, L6, WM]
+  ba_missing_class_policy: skip_absent_classes_and_record_absent_classes
+  label_mapping:
+    Layer_1: L1
+    Layer_2: L2
+    Layer_3: L3
+    Layer_4: L4
+    Layer_5: L5
+    Layer_6: L6
+    WM: WM
+  mdiag_definition: per_spot_l2_norm_then_true_shared_class_centroid_cosine_diagonal
+  mdiag_stability_term: 1e-8
+
+perturbation:
+  object: source
+  n_rotations: 10
+  matrix: qr_of_standard_gaussian
+  rng: numpy_randomstate
+  rotation_seed: 42
+  rotation_seed_multiplier: 1000
+
+# Frozen research variables. They are NOT tuned to reproduce historical numbers.
+experiments:
+  table2_table_s4:
+    scientific_question: construction_mismatch_between_sections
+    conditions:
+      indep_hvg: {hvg_scope: per_section, shared_encoder: true, training: paired_joint}
+      indep_enc: {hvg_scope: shared_pair, shared_encoder: false, training: paired_joint}
+    arms:
+      G0: {alignment: none, groups: none, role: before}
+      G8: {alignment: centered_procrustes, groups: oracle, role: oracle}
+      G7: {alignment: centered_procrustes, groups: auto, role: auto}
+    zca: disabled_for_all_arms
+  table3_table_s1_s2:
+    scientific_question: independent_fit_alignment
+    training: independent_per_section
+    conditions:
+      independent_fit: {hvg_scope: per_section, shared_encoder: false, training: independent_per_section}
+    arms:
+      N: {alignment: centered_procrustes, zca: false, groups: oracle, role: no_zca}
+      C: {alignment: centered_procrustes, zca: conditional, groups: oracle, role: conditional_zca}
+      A: {alignment: centered_procrustes, zca: true, groups: oracle, role: always_zca}
+    # Evidence-driven correction (2026-12-06): manuscript Methods and the
+    # historical Table3/S1/S2 script both use INTER-SLICE covariance distance.
+    # The single-slice-vs-identity rule belongs to the hyper-parameter
+    # sensitivity script. It is kept as a labelled control, never substituted.
+    conditional_zca_definition: inter_slice_covariance_distance
+    conditional_tau: 0.1
+    conditional_zca_control: single_slice_covariance_vs_identity
+
+runtime:
+  seed_before_model_init: true
+  seed_all_rng: [python_random, numpy_random, torch_cpu, torch_cuda]
+  train_uses_labels: false
+  label_access_stage: evaluation_only
+  raw_record_granularity: pair_seed_arm_group_mask
+  report_mean: 27_pair_seed_observations
+  report_sd: sample_sd_ddof1_over_27_pair_seed_observations
+  donor_ci: paired_differences_over_3_donors_t_df2
+
+batch:
+  paired_runs: 54
+  independent_section_fits: 36
+  paired_records: 162
+  independent_records: 243
+  total_records: 405
+  refuse_overwrite: true
+  pair_rule: AB_BC_CD_per_donor
+  seeds: [42, 123, 456]
+
+output:
+  root: /root/autodl-tmp/UNIFIED_REBUILD_20261206
+  save_model_weights: true
+  save_graph: true
+  save_rotations: true
+  save_mask: true

@@ -1,0 +1,59 @@
+# Table dependency graph for unified rebuild v3.
+# Rule: every published number must be regenerated from raw records, never hand-filled.
+version: 1
+frozen_date: 2026-12-06
+source_of_truth: raw_records_only
+published_values_role: audit_anchors_only
+
+tables:
+  Table2:
+    scientific_question: construction_mismatch_between_sections
+    train: paired_joint
+    runs: 54
+    latent: 54 frozen paired representations (H_s,H_t)
+    raw_record: unified_v3_table2_raw_records.csv
+    filter: cond in {indep_hvg,indep_enc} AND code in {G0,G7,G8}
+    aggregate: mean / sample SD over 27 pair-seed observations
+    cells: 12
+  TableS4:
+    scientific_question: construction_mismatch_between_sections_fixed_population
+    train: shared_with_Table2
+    runs: 0 additional (post-processing of the same 54 latents)
+    raw_record: unified_v3_table2_raw_records.csv
+    filter: cond AND pair_id (3 seeds averaged per pair)
+    aggregate: per-pair 3-seed mean + 27-observation mean / sample SD
+    cells: 54 pair rows + 12 summary cells
+  Table3:
+    scientific_question: posthoc_alignment_of_independently_fitted_representations
+    train: independent_per_section
+    runs: 36
+    latent: 36 frozen single-section representations (H)
+    raw_record: unified_v3_table3_raw_records.csv
+    filter: arm in {B,N,C_v3,A} AND group_rule in {auto,oracle} AND mask_rule as declared
+    mask_metrics: [legacy_all_annotated_LT, LT]
+    aggregate: donor means (9 pair-seed obs each) -> unweighted mean of 3 donors;
+              donor paired difference 95% CI uses t(df=2)=4.302652729911275
+    cells: 4 LT numbers + 4 BA numbers + 2 CI bounds per population (PCA rows out of scope)
+  TableS1:
+    train: shared_with_Table3
+    runs: 0 additional
+    raw_record: unified_v3_table3_raw_records.csv
+    filter: donor AND arm in {B,N,C_v3} AND group_rule in {auto,oracle}
+    mask_metrics: [legacy_all_annotated_LT, LT]
+    aggregate: mean over 9 pair-seed observations per donor
+    cells: 3 donor x 8 GraphSAGE numbers per population
+  TableS2:
+    train: shared_with_Table3
+    runs: 0 additional
+    raw_record: unified_v3_table3_raw_records.csv
+    filter: pair_id AND arm in {B,C_v3} AND group_rule=auto
+    mask_metrics: [legacy_all_annotated_LT, LT]
+    aggregate: mean of 3 seeds per pair
+    cells: 9 pairs x 5 GraphSAGE numbers per population
+  TableS6_S9:
+    train: shared_with_Table2_or_Table3
+    runs: 0 additional
+    raw_record: orthogonal_completion_raw_records.csv
+    filter: completion in {numerical_svd,min_change} AND declared mask rule
+    aggregate: per-pair or donor mean; both completions reported separately
+    status: evidence_gap_until_completion_matrix_is_generated

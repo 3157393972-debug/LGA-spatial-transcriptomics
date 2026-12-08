@@ -17,7 +17,7 @@ class TestCore(unittest.TestCase):
         groups=np.repeat(np.arange(7),20)
         aligned,processed,info=independent.harmonize(source,target,groups,groups)
         self.assertFalse(info['whitened'])
-        self.assertEqual(info['completion'],'min_change')
+        self.assertEqual(info['completion'],'svd_default')
         np.testing.assert_allclose(processed,target-target.mean(0),atol=1e-10)
         self.assertEqual(aligned.shape,source.shape)
 

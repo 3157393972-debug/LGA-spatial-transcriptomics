@@ -1,0 +1,5 @@
+representation,n_pairs,before_mean,before_sd,after_mean,after_sd,delta,paper_before,paper_after,before_match,after_match
+PCA,3,0.160675,0.001979,0.23469,0.100271,0.074015,0.161,0.235,True,True
+Random projection,3,0.164511,0.006861,0.190154,0.06039,0.025643,0.165,0.19,True,True
+GCN-AE,3,0.172156,0.007694,0.283768,0.225919,0.111612,0.172,0.284,True,True
+VAE,3,0.155941,0.012288,0.2467,0.205931,0.090758,0.156,0.247,True,True

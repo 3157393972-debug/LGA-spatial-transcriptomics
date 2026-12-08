@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "ga_runs": 27,
+  "table2_identity_records": 162,
+  "max_lt_abs_diff_vs_table2": 0.0,
+  "max_mdiag_abs_diff_vs_table2": 0.0,
+  "errors": [],
+  "errors_total": 0
+}

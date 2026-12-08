@@ -1,20 +1,19 @@
-# Evaluation protocols
+# Protocol boundaries for the revised manuscript
 
-The manuscript evaluates latent-coordinate compatibility under several settings. Each setting uses the correspondence and scoring rules specified for that experiment.
+The source-to-target direction is used throughout. The revised manuscript's experimental settings are listed in Supplementary Table S2. Numerical-SVD orthogonal Procrustes on centered sections, without covariance whitening, is the default alignment. Minimum-change orthogonal completion and whitening are sensitivity analyses where specified.
 
-| Analysis | Representation and correspondence | Evaluation |
+| Manuscript item | Representation and alignment | Evaluation population |
 | --- | --- | --- |
-| Controlled perturbation, Figures 2–4 | Paired training followed by orthogonal perturbations; centered Procrustes by default, full ZCA as a separate ablation; numerical SVD completion | Fixed common-class target population for all aligned and baseline stages |
-| Representation-construction mismatch, Figure 5 and Table S9 | Shared or section-specific feature selection and encoder parameters | Whole-section covariance distances without whitening or label-transfer scoring |
-| Representation-construction transfer, Table S4 | Separately run full-ZCA alignment of the feature-selection and encoder comparisons | Target/predicted-class intersection selected at each scoring stage |
-| Independent-section analyses, Tables S1–S2 | Separately fitted GraphSAGE and PCA representations; minimum-change Procrustes completion | Pair-level and donor-level label transfer and balanced accuracy |
-| Coordinate-selected mouse sagittal analysis, Table S10 | Ordered spatial pseudo-groups for fitting | Full-target transfer of those spatial pseudo-groups |
+| Figs. 2–4; Table 1 | Paired GraphSAGE, donor-first equal-width spatial groups (K=7) or Oracle layers; centered numerical-SVD Procrustes; matched ZCA and uncentered ablations | Fixed common-class target spots |
+| Fig. 5; Table 2 | Matched representation-construction arms on frozen GraphSAGE fits; numerical-SVD Procrustes where LT is evaluated | Fixed common-class for LT; whole-section covariance for covariance distance |
+| Fig. 6 | PCA, random projection, GCN-AE and VAE; source rotations; section-specific pooled-quantile groups; centered numerical-SVD Procrustes | Fixed common-class target spots |
+| Table 3; Table S6 | Independently fitted GraphSAGE or PCA; no ZCA by default; numerical-SVD Procrustes; minimum-change and whitening controls | All annotated target spots; the common-class mask agrees in the archived comparisons |
+| Table S3; Fig. S1 | Spatial-axis, binning, group-count, orientation and coverage sensitivities on frozen paired embeddings | Each condition's fixed target population |
+| Table S4 | Six orthogonal completions on the same frozen paired embeddings | Fixed common-class target spots |
+| Table S5 | Independent GraphSAGE graph-rule sensitivity | All annotated target spots |
+| Table S7 | Spatial-depth 1-NN and spatial-group-majority comparisons with LGA-Auto | Matched fixed populations for each paired comparison |
+| Table S8 | Paired mouse sagittal sections with ordered Louvain pseudo-groups | All post-QC target pseudo-group labels |
 
-The manuscript's paired primary analysis is `analysis/donor_axis/training/dualarm_union_fixed.py`, followed by `analysis/donor_axis/recompute_all_arms.py`. Its common-class target mask is fixed before alignment and shared across baseline, Procrustes, and ZCA ablation stages. Figure S1B and Table S6 use the same fixed-population protocol. The earlier `analysis/union_primary/verified_stage/` scorer computed a stage-specific class intersection and remains as an intermediate graph-rule rerun; its aligned scores are not the primary Figures 2–4 or Table 1 GraphSAGE LGA values. The separate Table S5 spatial-prior sensitivity used that earlier dynamic scorer and full ZCA. The matched graph-rule sensitivity control in the response to the editor has its own fixed-population records. Table S7 states the population for each reported experiment.
+The original Protocol v2 source, frozen v3 tree and current numerical records are mapped in [Results index](RESULTS_INDEX.md). Older union-graph and donor-axis experiments in `results/` remain historical controls. Their scores, grouping, masks and completion settings must not be substituted for the revised manuscript's source records. Current Fig. 6 records are in `results/figure6/current/`; see [Release status](RELEASE_STATUS.md) for the remaining public-input verification boundary.
 
-LGA-Auto forms correspondences from an ordered spatial axis and a tissue-informed group count. LGA-Oracle forms correspondences from anatomical labels. In the mouse analysis, each section retains spots above the section-specific 60th percentile of the second spatial coordinate. A 10-neighbor graph of spatial coordinates is partitioned by Louvain clustering (resolution 0.3); communities are ordered by mean projection onto the source-derived convex-hull axis and assigned to at most seven pseudo-groups. Those groups define both correspondence and scoring labels. The coordinate selection is not an anatomical boundary. Donors, section pairs, seeds and rotations have different replication roles and are identified with their results.
-
-The paired pipeline filters spots without a layer annotation before training, using annotation availability to select its training population. The Donor 3 input objects similarly retain spots in the public annotation table. The encoder and LGA-Auto do not use the layer categories as training targets or correspondence labels; their target section is available transductively through expression and coordinates. The auxiliary LGA-Source variant uses the target class list to restrict source centroids. Oracle is correspondence-informed. A linear-probe holdout evaluates a classifier fitted to computed embeddings. Mouse pseudo-group scores measure transfer of the spatial groups used for alignment.
-
-The public `harmonize()` API defaults to Procrustes-only with minimum-change completion for independently fitted embeddings. Conditional ZCA at tau 0.1 remains a reported comparator; the union-kNN Tables S1–S2 records use minimum-change completion. The paired primary analysis defaults to centered Procrustes with numerical-SVD completion; full ZCA is a separately reported paired ablation. Figure S1A and Table S5 retain their explicitly labeled exploratory ZCA-assisted protocols.
-
+The public `harmonize()` entry point defaults to no whitening and numerical-SVD completion. Its `min_change` option and `conditional` whitening option are explicit comparison settings. The separate historical `posthoc_evaluation()` routine retains pooled-quantile grouping and several comparator arms; invoking it does not select the revised manuscript's main protocol automatically.

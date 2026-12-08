@@ -1,0 +1,5 @@
+# Table 2 shared-HVG supplement
+
+The frozen v3 source tree one directory above covers the original 162 paired Table 2 records and 243 independent records. The current 567-row Table 2 additionally requires 189 shared-HVG records from the supplemental config in this directory. The supplied `ga_batch_manifest.json` reports 27 successful supplemental pair-seed runs and config SHA-256 `a686e779e07f2c6bebe7ac5531ddd3110b07990b985ed27f9d2d3f0735688499`.
+
+The authoritative row file is `source_data/Three_group_source_data.csv` at the repository root. `verify_table2_latents.py` accepts repeated `--latent-dir` arguments to resolve every row's NPZ file checksum against the separately distributed frozen-latents archive. `ga_acceptance.json` is an archived comparison report. `run_ga_supplement.py`, `three_group_eval.py` and `verify_ga.py` retain AutoDL-specific absolute paths from the original execution and need those paths configured for a different machine; they are not portable one-command launchers.
