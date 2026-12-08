@@ -1,4 +1,4 @@
-# Mapping to the 7 December 2026 manuscript
+# Mapping to the revised manuscript
 
 Supplementary table identifiers follow the revised manuscript. Archived filenames are retained for provenance.
 
@@ -11,12 +11,12 @@ Supplementary table identifiers follow the revised manuscript. Archived filename
 | Table 3, Table S6A/B | `Independent_default_pair_results.csv`, `Table_S4B_source_data.csv`, `independent_completion/`, `independent_pca/`; `analysis/protocol_v3/` | Archived numerical results and frozen v3 source tree. |
 | Table S1 | `repro/h5ad/dlpfc_d1d2/run_public_reproduction.sh` and `data/paper1_input_manifest.json` | Eight archived H5ADs match the input manifest by SHA-256 and size. |
 | Table S2 | Methods and exact configurations | Protocol definitions in Methods and configuration files |
-| Table S3 | `S3_axis_binning_rotation_level.csv`, `S3_orientation_rotation_level.csv`, `Table_S3_exact_summary.csv`, `Table_S5C_source_data.csv`, `Table_S5C_overall.csv`, `Table_S5C_donor_summary.csv`, `Table_S6A_source_data.csv` | Unrounded donor means and crop contrasts verified |
+| Table S3A | `primary/s1b_k_long.csv`, `primary/d2_k_long.csv` | 1,350 and 450 archived records; matched differences relative to K=7, donor means and population SD across nine pair–seed means, and equally weighted donor means. Former Figure S1. |
+| Table S3B | `S3_axis_binning_rotation_level.csv`, `S3_orientation_rotation_level.csv`, `Table_S3_exact_summary.csv`, `Table_S5C_source_data.csv`, `Table_S5C_overall.csv`, `Table_S5C_donor_summary.csv`, `Table_S6A_source_data.csv` | Unrounded donor means and crop contrasts verified |
 | Table S4 | `primary/s6_completion_long.csv`, `Table_S4A_source_data.csv`, `Table_S4A_Auto_source_data.csv`, `Table_S4A_Auto_donor_summary.csv`, `Table_S4A_Auto_corrected_donor_contrasts.csv` | 3,240 Oracle and 1,620 Auto records; numerical statistics verified |
 | Table S5 | `Table_S2_graph_source_data.csv`, `Table_S2_permutation_source_data.csv`, `Table_S2_transfer_source_data.csv`, `results/independent_graph_control/results/graph_stats.csv`, `results/independent_graph_control/results/pair_lt.csv`, and `results/independent_graph_control/code/graph_rule_sensitivity_corrected.py` | Matched historical control retained once; duplicate CSV copies removed. |
 | Table S7 | `spatial_baselines/graphsage/`, `spatial_baselines/pca/`, `Table_S7_LGA_Auto_exact_LT_BA.csv`, `Table_S7_LGA_Auto_donor_LT_BA.csv` | 648 paired contrast records; 1,075,500 prediction records represented by confusion counts; no full spot label map in this update |
 | Table S8 | Existing GitHub `results/donor_axis/mouse_proc_only_from_frozen.json` | Current public archived means agree with all eight displayed values; retain required inputs/runner |
-| Fig. S1 | `primary/s1b_k_long.csv`, `primary/d2_k_long.csv` | 1,350 and 450 records; primary code and archived source data are provided. |
 | Evaluation mask and exploratory whitening | `Mask_sensitivity_full_source.csv`, `primary/s1a_tau_long.csv`, `primary/s1a_tau_donor.csv`, `primary/s1a_tau_summary.csv` | Retain as source data, not primary claims |
 
 Unprefixed CSV paths in the second column are relative to `source_data/`; paths beginning `analysis/` or `results/` are relative to the repository root. Source data, archived code, and the added portability adapter have distinct purposes. Do not merge results from historical and current protocols.

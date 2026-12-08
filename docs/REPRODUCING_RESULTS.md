@@ -17,6 +17,10 @@ python examples/basic_usage.py
 
 Run `python scripts/verify_uncentered_g3_g4.py` from the repository root to verify the archived 2,430 rotation-level records and the 540-row G3/G4 subset. See [factorial execution and inputs](../analysis/protocol_v2/g0_g8/README.md) for the original producer and frozen-input layout. The main numerical verifier also invokes this check.
 
+## Spatial group-count sensitivity (Table S3A)
+
+The numerical verifier reaggregates `source_data/primary/s1b_k_long.csv` (1,350 records) and checks the 450-row D2 subset. Differences are matched to K=7 by donor, pair–seed and rotation, averaged over rotations and summarized by donor (mean and population SD across nine pair–seed means). The overall mean weights donors equally. These records replace the graphical presentation formerly labelled Figure S1; the underlying archived LT records are unchanged.
+
 ## Public input construction
 
 - Donors 1–2: `repro/h5ad/dlpfc_d1d2/README.md` describes the spatialLIBD SCE exporter and H5AD writer. Eight archived H5AD inputs match the recorded hashes. The conversion and fieldwise comparison entry point is `bash repro/h5ad/dlpfc_d1d2/run_public_reproduction.sh --out /path/to/output --orig-dir /path/to/archived/h5ad`.

@@ -21,7 +21,23 @@ c=read('Table_S7_donor_contrasts.csv')
 for r in c.itertuples(index=False):
     a,b=r.contrast.split('_minus_');z=x[x.group==r.group].pivot(index=['donor','pair','seed'],columns='arm',values=r.metric);d=(z[a]-z[b]).groupby(level='donor').mean();eq(d,[r.D1,r.D2,r.D3]);eq(ci(d),[r.mean,r.low,r.high])
 report['construction_records']=len(x)
-# Spatial axis/orientation/cropping
+# Table S3A: matched group-count differences and population SD across pair-seed means.
+kdata=read('primary/s1b_k_long.csv');kd2=read('primary/d2_k_long.csv')
+keys=['donor','pair_seed_key','rotation_id','K']
+assert len(kdata)==1350 and len(kd2)==450 and not kdata.duplicated(keys).any()
+assert kdata[kdata.donor=='D2'].reset_index(drop=True).equals(kd2.reset_index(drop=True))
+kw=kdata.pivot(index=['donor','pair_seed_key','rotation_id'],columns='K',values='LT')
+assert list(kw.columns)==[3,5,7,10,15] and len(kw)==270 and not kw.isna().any().any()
+assert set(kw.groupby(level=[0,1]).size())=={10}
+km=kw.sub(kw[7],axis=0).groupby(level=[0,1]).mean()
+assert list(km.groupby(level=0).size())==[9,9,9]
+kmean=km.groupby(level=0).mean();ksd=km.groupby(level=0).std(ddof=0)
+eq(kmean.T.round(4),[[-.1417,-.0087,-.0343],[-.0068,-.0007,.0018],[0,0,0],[.0051,.0005,.0030],[.0070,.0052,.0210]],tol=1e-10)
+eq(ksd.T.round(4),[[.1502,.0164,.0278],[.0257,.0111,.0149],[0,0,0],[.0085,.0128,.0180],[.0103,.0185,.0204]],tol=1e-10)
+eq(kmean.mean().round(4),[-.0616,-.0019,0,.0029,.0111],tol=1e-10)
+eq(kw.groupby(level=0).mean().loc['D2',[5,7]].round(4),[.6633,.6640],tol=1e-10)
+report['table_S3A']={'rotation_records':len(kdata),'donor_means':kmean.to_dict(),'donor_population_sd':ksd.to_dict(),'overall_mean':kmean.mean().to_dict()}
+# Spatial axis/orientation/cropping (Table S3B)
 ax=read('S3_axis_binning_rotation_level.csv');ori=read('S3_orientation_rotation_level.csv');cr=read('Table_S5C_source_data.csv'); assert (len(ax),len(ori),len(cr))==(1080,540,810)
 rows=[]
 for a,b in [('donor_first','equal_width'),('donor_first','pooled_quantile'),('section_pca','equal_width'),('section_pca','pooled_quantile')]: rows.append(ax[(ax.axis_method==a)&(ax.binning==b)].groupby('donor').LT.mean())
