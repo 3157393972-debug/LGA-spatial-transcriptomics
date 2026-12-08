@@ -1,0 +1,7 @@
+{
+  "input": "Protocol_v2_投稿修订材料_20261204/tables_submission/remote_final_20261205/G0_G8_factorial_long.csv",
+  "input_sha256": "87a3c21cf6e37d66a49a286ac3f52fbf160d858282e52c7c29b540f0f1df2ffe",
+  "method": "within pair-seed average 10 rotations; donor mean of 9 paired pair-seed differences; 3-donor t CI df=2",
+  "no_training": true,
+  "historical_files_modified": false
+}

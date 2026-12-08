@@ -1,6 +1,12 @@
-# Release status — 7 December 2026
+# Release status — 8 December 2026
 
 This release contains the manuscript-matched numerical sources, frozen v3 source tree, and current Fig. 6 records.
+
+## Table 1: factorial alignment experiments
+
+The original Protocol v2 factorial output from 5 December 2026 is archived in `source_data/primary/uncentered_procrustes/` (2,430 records, 27 pair–seed groups, ten rotations, nine arms). The G3/G4 file contains 540 verbatim rows. Reaggregation reproduces the nine mean LT values, donor-level SDs and t intervals. Mean LT is 0.5382 for G3 and 0.5875 for G4. Uncentered-minus-centered donor-level contrasts are +0.0028 (95% CI −0.0632 to 0.0689) for Auto and +0.0111 (−0.0480 to 0.0702) for Oracle.
+
+The original execution entry point, frozen configuration and evaluator are in `analysis/protocol_v2/g0_g8/`; the source directory includes the 27-group asset index and the original output hashes. `python scripts/verify_uncentered_g3_g4.py` verifies record integrity, protocol identity and numerical summaries. Embedding-level execution requires the separately archived frozen representations, rotation matrices and masks; verification of the released records does not establish public availability of those arrays or constitute an end-to-end rerun.
 
 ## Frozen source and Table 2
 

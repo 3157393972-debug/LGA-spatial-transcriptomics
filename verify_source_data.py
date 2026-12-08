@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recompute published summaries from the supplied numerical records, not from model training."""
 from pathlib import Path
-import hashlib, json
+import hashlib, json, subprocess, sys
 import pandas as pd
 import numpy as np
 from scipy.stats import t
@@ -65,4 +65,6 @@ for sub,stem in [('graphsage','spatial_prior'),('pca','pca_spatial')]:
     for (table,method),z in d.groupby(['table','method']):
         for met in ['LT','BA']:
             vals=z.groupby('donor')['d'+met].mean();report[f'{table}/{method}/{met}']=ci(vals)
-print(json.dumps(report,indent=2));print('PASS: archived numerical records and confusion-count checks.')
+g34 = subprocess.run([sys.executable, str(ROOT/'scripts/verify_uncentered_g3_g4.py'), str(ROOT)], check=True, capture_output=True, text=True)
+report['table1_factorial'] = json.loads(g34.stdout)
+print(json.dumps(report,indent=2));print('PASS: archived numerical records, factorial Table 1 and confusion-count checks.')

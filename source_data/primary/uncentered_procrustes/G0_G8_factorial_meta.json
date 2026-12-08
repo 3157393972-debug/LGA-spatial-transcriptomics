@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-05T17:01:42.384862+08:00",
+  "no_retraining": true,
+  "historical_files_overwritten": false,
+  "host": "AutoDL original Protocol v2 environment",
+  "numpy_version": "2.2.6",
+  "n_groups": 27,
+  "n_rotations_per_group": 10,
+  "n_rows_per_arm": 270,
+  "arms": 9,
+  "long_rows": 2430,
+  "config_sha256": "7b1aa0aa9fa5fbff8c5ff6dded952c71c8e84ca28feea32230f9e4544e7ed50e",
+  "evaluate_sha256": "09fac2f1941f323ddba69a5c4894b47b6320fd192a5c8b40598d7b0c57592052",
+  "max_abs_diff_to_existing_anchors": 0.0,
+  "outputs": [
+    "G0_G8_factorial_long.csv",
+    "G0_G8_factorial_from_frozen.csv",
+    "G0_G8_factorial_notes.md"
+  ]
+}

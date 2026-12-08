@@ -1,0 +1,119 @@
+# Independent v2 primary protocol for LGA DLPFC experiment.
+# Every runtime parameter used by src/*.py must come from this file.
+# Historical scripts are preserved unchanged elsewhere.
+
+protocol:
+  name: lga_protocol_v2_primary
+  version: "2.0"
+  based_on: /root/autodl-tmp/unified_experiment.py + /root/autodl-tmp/run_rotation.py
+  changes_from_v1:
+    - stable_spot_id_tie_break
+    - centered_procrustes_default_with_zca_ablation
+    - frozen_common_class_lt_mask
+
+data:
+  dlpfc_dir: /root/autodl-tmp/j
+  dataset: dlpfc_12_sections_3_donors
+  donors:
+    D1: [151507, 151508, 151509, 151510]
+    D2: [151669, 151670, 151671, 151672]
+    D3: [151673, 151674, 151675, 151676]
+  pair_rule: AB_BC_CD_per_donor
+
+pilot:
+  source: 151507
+  target: 151508
+  seed: 42
+  epochs: 500
+
+preprocessing:
+  hvg: 2000
+  pca: 50
+  hvg_flavor: seurat_v3
+  min_cells: 10
+  min_genes: 100
+  normalize_target_sum: 10000
+  log1p: true
+  scale: true
+  pca_seed: 42
+
+graphsage:
+  training: paired_joint
+  shared_encoder: true
+  input_dim: 50
+  hidden_dim: 64
+  output_dim: 32
+  n_communities: 7
+  temperature: 0.18
+  lambda_anchor: 5.0
+  lambda_domain: 0.3
+  lambda_community: 0.3
+  lambda_laplacian: 0.01
+  lambda_entropy: 0.03
+  lambda_balance: 0.0
+  lambda_cst_entropy: 0.01
+  lambda_mu_align: 0.2
+  lr: 0.001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  n_epochs: 500
+  seeds: [42, 123, 456]
+  confidence_mask_threshold: 0.7
+
+mnn:
+  k_nn: 10
+  top_pct: 0.05
+  min_anchors: 50
+
+graph:
+  rule: symmetric_union_knn
+  k: 10
+  tie_break: stable_spot_id
+  distance: euclidean
+  bandwidth: median_nonzero_neighbor_distance
+  kernel: gaussian
+  self_loops_in_normalization: true
+  symmetric_reduction: average
+  preserve_historical_edge_weight: true
+
+spatial_prior:
+  axis: donor_first
+  donor_first_sections:
+    D1: 151507
+    D2: 151669
+    D3: 151673
+  auto_K: 7
+  binning: equal_width
+
+alignment:
+  default: centered_procrustes
+  zca_ablation: true
+  zca_epsilon: 0.00000001
+  completion: numerical_svd
+  svd_full_matrices: true
+  group_rule_oracle: actual_shared_anatomical_classes
+  oracle_class_order: [L1, L2, L3, L4, L5, L6, WM]
+  group_rule_auto: spatial_depth_equal_width
+
+evaluation:
+  direction: source_to_target
+  transfer_kernel: nearest_neighbor_cosine
+  primary_lt_mask: frozen_common_class
+  reported_lt_masks: [prediction_dependent, frozen_common_class]
+  frozen_mask_definition: target_spots_whose_true_label_is_in_source_target_true_class_intersection
+  mask_frozen_before_perturbation: true
+
+perturbation:
+  object: source
+  n_rotations: 10
+  matrix: qr_of_standard_gaussian
+  rng: numpy_randomstate
+  rotation_seed: 42
+  rotation_seed_multiplier: 1000
+
+output:
+  root: /root/autodl-tmp/lga_protocol_v2/pilot_D1_151507_to_151508_seed42
+  save_model_weights: true
+  save_graph: true
+  save_rotations: true
+  save_mask: true

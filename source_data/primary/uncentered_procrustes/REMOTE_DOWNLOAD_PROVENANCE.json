@@ -1,0 +1,12 @@
+{
+  "source_host": "AutoDL original Protocol v2 environment",
+  "source_dir": "/root/autodl-tmp/lga_protocol_v2/g0_g8_out",
+  "no_training": true,
+  "historical_files_modified": false,
+  "files": {
+    "G0_G8_factorial_long.csv": "87a3c21cf6e37d66a49a286ac3f52fbf160d858282e52c7c29b540f0f1df2ffe",
+    "G0_G8_factorial_from_frozen.csv": "9972b318e25331806e8cd64db96cad93b174f8ee0205c62d105539ed51a1865f",
+    "G0_G8_factorial_notes.md": "db66d5ff5c0c2ec6aee5a7d8b74ade9f77269bc51929fba6cd8f2c6b5d754238",
+    "G0_G8_factorial_meta.json": "ae8a6ba23ad7ae7b3450c290f4f14d4ec33dc715e60ee13b75ecb9a49e5fdc2f"
+  }
+}
