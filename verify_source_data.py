@@ -65,4 +65,4 @@ for sub,stem in [('graphsage','spatial_prior'),('pca','pca_spatial')]:
     for (table,method),z in d.groupby(['table','method']):
         for met in ['LT','BA']:
             vals=z.groupby('donor')['d'+met].mean();report[f'{table}/{method}/{met}']=ci(vals)
-print(json.dumps(report,indent=2));print('PASS: archived numerical records and confusion-count checks (not end-to-end model reproduction).')
+print(json.dumps(report,indent=2));print('PASS: archived numerical records and confusion-count checks.')

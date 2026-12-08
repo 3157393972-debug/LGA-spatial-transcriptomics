@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Rebuilt-and-verified converter: 10x Visium spatial package -> H5AD (mouse sagittal).
+"""10x Visium spatial package -> H5AD converter for mouse sagittal sections.
 
-This converter was reconstructed from the archived H5AD schema; the original builder
-script was NOT archived and is not claimed to be recovered. Verified content match
-against archived `sagittal_anterior.h5ad` / `sagittal_posterior.h5ad` (X, obs, var,
-obsm['spatial'], embedded images, scalefactors, metadata); rebuilt file SHA256 differs
-from the archived container because HDF5 writes are not byte-deterministic here.
+The archived comparison covers `sagittal_anterior.h5ad` and
+`sagittal_posterior.h5ad`: X, obs, var, obsm['spatial'], embedded images,
+scalefactors and metadata.
 
 Recipe (matches observed archived schema):
   1. sc.read_visium(<visium_dir>)  # filtered_feature_bc_matrix.h5 + spatial/

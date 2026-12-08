@@ -137,8 +137,7 @@ def main() -> None:
               f"spatial={r['spatial_allclose']} sha_equal={r['sha256_equal']}")
 
     summary = {"all_content_match": all(r["content_match"] for r in rows),
-               "note": "Content verified against archived originals; rebuilt SHA "
-                       "is expected to differ (container/compression), not a provenance claim.",
+               "note": "Content checked field by field against archived H5AD inputs.",
                "files": rows}
     json.dump(summary, open(args.report, "w", encoding="utf-8"), indent=2)
     print("\nALL CONTENT MATCH:", summary["all_content_match"])

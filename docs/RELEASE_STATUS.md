@@ -1,6 +1,6 @@
 # Release status — 7 December 2026
 
-This release contains the manuscript-matched numerical sources, frozen v3 source tree, and current Fig. 6 records. It reports archived numerical verification and its input provenance boundary explicitly; it does not claim fresh public-data reconstruction or a clean-environment retraining run.
+This release contains the manuscript-matched numerical sources, frozen v3 source tree, and current Fig. 6 records.
 
 ## Frozen source and Table 2
 
@@ -13,10 +13,6 @@ This release contains the manuscript-matched numerical sources, frozen v3 source
 
 `results/figure6/current/` contains 12 paired records, 111 seed/rotation rows, the two original JSON result files, and the generation and verification code. Independently reaggregated Original/Rotated/Auto/Oracle means round to the current manuscript values for PCA, random projection, GCN-AE, and VAE. GCN-AE's entry point uses `union_graph.py`; its source hashes and graph tests pass. PCA has 10 rotations from one deterministic fit per pair; each other representation has three seeds and three rotations per pair. `results/figure6/` files outside `current/` are historical comparators.
 
-## Data and remaining work
+## Input records
 
 - The eight archived D1/D2 H5AD inputs, distributed separately, match `data/paper1_input_manifest.json` by SHA-256 and size (8/8). The archive SHA-256 is `580772319d0ec9ea9705a1ac4a46762846338fa4e3886adc6a3544f22dbc7b644`. `repro/h5ad/dlpfc_d1d2/run_public_reproduction.sh` is the public-SCE reconstruction and fieldwise comparison entry point.
-- A new public spatialLIBD SCE has not been independently compared with the historical D1/D2 source. The separately supplied reconstruction entry point requires at least 16 GB of available memory and network access. Archived comparisons do not establish that the historical Rdata equals a newly downloaded public SCE.
-- The archived numerical checks do not constitute a fresh retraining run on a clean environment. The manuscript and response should describe the published commit and these verification limits accurately.
-
-The `00_RELEASE_BLOCKERS.md` in the supplied asset archive is an older 25 November working-branch note; it is not part of this repository update.

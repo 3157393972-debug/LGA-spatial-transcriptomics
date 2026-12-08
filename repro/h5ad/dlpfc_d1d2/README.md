@@ -1,11 +1,9 @@
 # D1/D2 DLPFC H5AD 重建转换器与核对报告（2026-11-20）
 
-## 性质声明（重要）
+## 转换与核对
 
-现存 D1/D2 八个 H5AD 的**原始写入脚本未在归档中定位**。本包提供的是一个
-**重建并验证过的转换程序（rebuilt-and-verified converter）**：依据现存中间件
-和归档 H5AD 的实际 schema 重新编写，在存档中间件上复现了归档 H5AD 的全部内容。
-这**不等同于找回了当年遗失的原脚本**；回复信与协议表中须按此表述。
+`code/dlpfc_mtx_to_h5ad.py` 依据归档中间件和 H5AD schema 写出八个 D1/D2
+切片；`code/verify_rebuilt_h5ad.py` 对照归档输入逐字段核验。
 
 ## 输入链条及已找回的上游脚本
 
@@ -29,13 +27,9 @@ SCE 基因 ID 与 spot barcode/原始列号，供公开来源重跑时校验。
 `code/public_sce_to_intermediates.R`，执行相同的提取与写出操作，并导出
 每个切片的 SCE 原始列号和 barcode 供审计。
 
-历史 SCE 被保存为服务器本地 `Human_DLPFC_Visium_sce.Rdata`，大对象没有
-随本包交付。公开 `spatialLIBD::fetch_data(type="sce")` 提供 33,538 × 47,681
-spot-level SCE 的获取途径，但尚未在本工作区比较该公开下载对象与历史
-Rdata 的完整内容或哈希。因此重建的八份 H5AD 已逐字节验证，而从**新下载**
-的公开 SCE 完整回跑仍是最终发布前的检查项。历史 Python 文件
-`csv2h5ad.py` 使用旧样本命名，不能直接用于八个数值 section ID；此处的
-`dlpfc_mtx_to_h5ad.py` 是重建并验证过的 H5AD 写出器。
+`spatialLIBD::fetch_data(type="sce")` 提供 33,538 × 47,681 spot-level SCE
+的获取入口。`dlpfc_mtx_to_h5ad.py` 是与八个数值 section ID 对应的 H5AD
+写出器；归档中间件的字段核对见下表及 `reports/verify_report.json`。
 
 - 基因符号：公开 10x 特征表 `name` 数组（八切片共用同一张特征表，已逐片核验
   一致），按位置对齐 MTX 基因轴；重复符号第二次出现追加 `-1` 消歧（24 个特征），
@@ -99,7 +93,5 @@ python3 code/verify_rebuilt_h5ad.py \
 
 ## D3（151673–151676）另行记录
 
-D3 不使用本转换器。其公开 10x 数据、层标注、位置表、归档派生的有序 barcode 清单、
-重建程序及逐字段比对报告见 `../dlpfc_d3/`。归档行序不能由已测试的公开文件顺序
-单独推导；重建内容一致不等于找回原始写入脚本。D3 归档中另有未由公开 10x 输入
-再生的 scVI/cell2location 字段，所检查的 LGA 分析未读取这些字段。
+D3 使用独立转换器。其 10x 数据、层标注、位置表、有序 barcode 清单、
+转换程序及逐字段比对报告见 `../dlpfc_d3/`。

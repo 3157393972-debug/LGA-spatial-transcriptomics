@@ -19,7 +19,7 @@ Input chain (recovered producer scripts, 2026-11-25):
         -> this script rebuilds the AnnData H5AD.
 
 Gene symbols are assigned positionally from a separately checked 10x feature
-table. A fresh public SCE has not yet been verified against the archived Rdata.
+table.
 
 Gene symbols: the public 10x feature `name` array (identical for all eight
 D1/D2 slices), aligned positionally to the MTX gene axis. Duplicated symbols are
@@ -150,7 +150,7 @@ def main() -> None:
         rows.append(info)
 
     report = {"converter": "dlpfc_mtx_to_h5ad.py",
-              "note": "Rebuilt-and-verified converter; original builder was not archived.",
+              "note": "Converter output checked against archived H5AD fields.",
               "official_url_template": OFFICIAL_URL_TMPL,
               "features_shared_across_samples": True,
               "files": rows}

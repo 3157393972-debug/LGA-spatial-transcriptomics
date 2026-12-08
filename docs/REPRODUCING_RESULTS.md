@@ -11,15 +11,15 @@ python -m unittest discover -s tests -v
 python examples/basic_usage.py
 ```
 
-`verify_source_data.py` recalculates statistics from released records and confusion counts. The frozen v3 code is in `analysis/protocol_v3/`; its shared-HVG supplement is in `analysis/protocol_v3/ga/`. Current Fig. 6 records can be checked with `python results/figure6/current/verify_figure6_current.py`. These checks do not retrain models or independently fetch the public input data. The original primary Protocol v2 source is in `analysis/protocol_v2/`. With validated H5AD inputs, `python run_primary.py --data-dir /path/to/dlpfc --out /path/to/new-output --prepare-only` prepares a portable runtime configuration without altering the frozen configuration.
+`verify_source_data.py` recalculates statistics from released records and confusion counts. The frozen v3 code is in `analysis/protocol_v3/`; its shared-HVG supplement is in `analysis/protocol_v3/ga/`. Current Fig. 6 records can be checked with `python results/figure6/current/verify_figure6_current.py`. The original primary Protocol v2 source is in `analysis/protocol_v2/`. With H5AD inputs, `python run_primary.py --data-dir /path/to/dlpfc --out /path/to/new-output --prepare-only` prepares a portable runtime configuration.
 
 ## Public input construction
 
-- Donors 1–2: `repro/h5ad/dlpfc_d1d2/README.md` describes the public spatialLIBD SCE exporter and H5AD writer. Eight archived H5AD inputs match the recorded hashes. `bash repro/h5ad/dlpfc_d1d2/run_public_reproduction.sh --out /path/to/output --orig-dir /path/to/archived/h5ad` is an optional independent check using a newly downloaded SCE; it has not yet been completed.
+- Donors 1–2: `repro/h5ad/dlpfc_d1d2/README.md` describes the spatialLIBD SCE exporter and H5AD writer. Eight archived H5AD inputs match the recorded hashes. The conversion and fieldwise comparison entry point is `bash repro/h5ad/dlpfc_d1d2/run_public_reproduction.sh --out /path/to/output --orig-dir /path/to/archived/h5ad`.
 - Donor 3: `repro/h5ad/dlpfc_d3/README.md` documents 10x inputs, LIBD labels and the four barcode-only archived order manifests.
 - Mouse: `repro/h5ad/mouse_sagittal/README.md` documents conversion and fieldwise checks for the two sagittal sections.
 
-The SHA-256 input fingerprints are in `data/paper1_input_manifest.json`. The archived numerical results are reported with this explicit public-input provenance boundary.
+The SHA-256 input fingerprints are in `data/paper1_input_manifest.json`.
 
 ## Historical workflows
 

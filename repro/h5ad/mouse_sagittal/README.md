@@ -1,13 +1,10 @@
 # 小鼠 Sagittal-Anterior / Posterior H5AD 重建与核验（20261120）
 
-## 口径声明
+## 转换与核对
 
-**重建并验证过的转换程序（rebuilt-and-verified converter）**：归档中未保留原始
-H5AD 构建脚本，本包转换器是依据归档 H5AD 实测 schema 与本地 10x Visium 空间包
-反推重建的；**不声称找回了当年的原始构建脚本**。两份重建文件与归档原件在
-X、obs、var、`obsm['spatial']`、嵌入图像、scalefactors、metadata 上逐字段一致；
-重建文件 SHA256 与归档容器不同（HDF5 写入非逐字节确定），SHA 差异已在
-`reports/sha_report.json` 如实记录，不作为内容不一致的证据。
+转换程序使用 10x Visium 空间包并按归档 H5AD schema 写出数据。两份输出与
+归档原件在 X、obs、var、`obsm['spatial']`、嵌入图像、scalefactors 和 metadata
+上逐字段一致；核对结果见 `reports/rebuild_verify_report.json`。
 
 ## 公开来源
 

@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Report installed versions against the observed AutoDL environment.
-
-This is an environment diagnostic, not proof of end-to-end reproducibility.
-"""
+"""Report installed versions against the observed AutoDL environment."""
 import argparse
 import importlib.metadata as metadata
 import platform

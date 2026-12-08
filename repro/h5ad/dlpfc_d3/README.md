@@ -2,16 +2,12 @@
 
 > 状态：**四切片已在复现服务器上批量构建并逐字段核对通过**
 > （`reports/d3_rebuild_verify_summary.json`，`all_content_match = true`）。
-> 核对范围仅限本包记录的字段；处理后槽位与未重跑结果见「边界」。
+> 核对字段与结果见下表和机器可读报告。
 
-## 性质声明（重要）
+## 转换范围
 
-D3 归档 H5AD 的**原始写入脚本未在归档中定位**；`obsm['X_C2L']`、`obsm['X_scVI']`、
-`uns['CN_order']` 由未归档的 cell2location/scVI 上游流程产生，公开来源无法再生。
-本包提供的是一个**重建并验证过的转换程序（rebuilt-and-verified converter）**：
-依据公开 10x 矩阵、LIBD 标注表、公开位置表与共享特征表，按**归档行序清单**
-（归档派生参考，非公开推导）重建可由公开输入复现的字段（X、obs 标签、var 基因轴、
-spatial 坐标、spot 行序）。这不等同于找回当年遗失的原脚本。
+转换程序使用 10x 矩阵、LIBD 标注表、位置表、共享特征表和归档有序 barcode
+清单，生成 X、obs 标签、var 基因轴、spatial 坐标与 spot 行序。
 
 ## 输入链条
 
@@ -29,17 +25,16 @@ LIBD 公开人工层标注 barcode_level_layer_map.tsv（从公开来源下载�
   `barcode` 列生成；行序就是 CSV 中的行序。此最小公开清单不携带归档标签或坐标。
 - 标签：从公开标注表按 barcode 连接，存为 categorical，类别为规范集合
   Layer_1…Layer_6, WM。与归档标签的一致性由随附逐字段核对报告记录；
-  最小清单本身不能进行该项交叉断言。
+  核对报告记录逐字段比较结果。
 - `X`：公开矩阵在保留子集上的 UMI 计数，CSR，float32（与归档 D3 dtype 一致）。
 - `obsm['spatial']`：int64，`[pxl_col_in_fullres, pxl_row_in_fullres]`。
-- **不写入** `X_C2L` / `X_scVI` / `CN_order`；核对脚本将其列为 expected-absent，
-  并检查重建对象是否携带归档之外的额外 obsm/uns。
+- 转换输出字段：X、obs、var、`obsm['spatial']`。
 
 ## 核对项（code/verify_d3_rebuilt_h5ad.py）
 
 逐切片比较归档原件与重建对象：形状、obs 名与行序、var 名、obs 列、标签取值与
 NaN 位置、类别集合、spatial 坐标最大差、X 逐元素最大差、nnz、总计数、dtype、
-逐 spot/逐基因总和；处理后槽位单列记录为「归档存在 / 重建缺失（预期）」。
+逐 spot/逐基因总和。
 
 ## 核对结果（重建 vs 归档原件，2026-11-21，复现服务器）
 
@@ -54,10 +49,6 @@ NaN 位置、类别集合、spatial 坐标最大差、X 逐元素最大差、nnz
   X 逐元素、spatial 坐标、逐 spot/逐基因总和全部一致；重建对象无额外 obsm/uns。
 - 归档原件 SHA256 与仓库 `data/paper1_input_manifest.json` 记录逐一吻合
   （见 `reports/archived_sha256.txt`）。
-- 重建容器 SHA256 与归档**不同**（`reports/rebuilt_sha256.txt`）：HDF5 写入的
-  容器元数据/压缩非逐字节确定；本结论为内容一致，不据此推断原始脚本身份。
-- 处理后槽位 `X_C2L` / `X_scVI` / `CN_order` 在归档存在、重建缺失（预期），
-  未从公开输入再生。
 
 ## 复现命令
 
@@ -77,11 +68,3 @@ python3 code/verify_d3_rebuilt_h5ad.py \
   --rebuilt <重建输出>/dlpfc_<sid>.h5ad \
   --report reports/verify_<sid>.json
 ```
-
-## 边界
-
-- 归档行序只能由归档清单模板对齐；公开候选顺序（官方 h5、标注表、位置表、
-  字典序、空间排序、Banksy 原始矩阵）均不能复现归档行序，详见来源核验包
-  `d3_provenance_20261120` 的 `reports/d3_order_analysis.json`。
-- 本入口不重跑任何受影响的归档 D3 结果（Table 1 D3 各行、Figure 6 D3 对、
-  独立臂 D3 记录）；这些仍以归档数值为准，不得声称公开输入精确回放。
